@@ -11,7 +11,7 @@ type AuthPayload = {
 };
 
 async function requireUser(): Promise<AuthPayload> {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) {
     redirect("/sign-in");

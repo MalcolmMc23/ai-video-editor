@@ -5,7 +5,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { getApiBaseUrl } from "@/lib/api";
 
 export async function getSubscriptionStatus(): Promise<string | null> {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) {
     return null;

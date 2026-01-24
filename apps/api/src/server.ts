@@ -18,7 +18,7 @@ if (!stripeSecretKey) {
 }
 
 const stripe = new Stripe(stripeSecretKey, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2025-12-15.clover",
 });
 
 const webAppUrl = process.env.WEB_APP_URL ?? "http://localhost:3000";

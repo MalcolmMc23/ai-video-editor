@@ -7,7 +7,7 @@ import { createCheckoutSession, openBillingPortal } from "@/app/actions/stripe";
 import { getSubscriptionStatus } from "@/lib/subscription";
 
 export default async function AppPage() {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) {
     redirect("/sign-in");
