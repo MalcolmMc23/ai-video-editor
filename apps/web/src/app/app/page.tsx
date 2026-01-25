@@ -5,9 +5,9 @@ export default async function AppPage() {
   const { userId } = await auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    redirect("/");
   }
 
-  // Redirect all users to waitlist
+  // Redirect all logged-in users to waitlist
   redirect("/waitlist");
 }

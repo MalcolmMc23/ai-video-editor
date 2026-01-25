@@ -124,10 +124,10 @@ const HeroSection = ({
         resolvedCanvasColorsRef.current.strokeStyle = { r: 255, g: 255, b: 255 }; // White for green background
     }, []);
 
-    // Redirect signed-in users to /app
+    // Redirect signed-in users to /waitlist
     useEffect(() => {
         if (userLoaded && isSignedIn) {
-            router.push('/app');
+            router.push('/waitlist');
         }
     }, [userLoaded, isSignedIn, router]);
 
@@ -368,8 +368,8 @@ const HeroSection = ({
         }
 
         openSignIn({
-            redirectUrl: "/app",
-            fallbackRedirectUrl: "/app",
+            redirectUrl: "/waitlist",
+            fallbackRedirectUrl: "/waitlist",
         });
     }, [loaded, openSignIn]);
 

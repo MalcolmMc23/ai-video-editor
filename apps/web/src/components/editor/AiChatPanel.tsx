@@ -6,7 +6,18 @@ import Button from "@/components/Button";
 import Textarea from "@/components/Textarea";
 import { cn } from "@/lib/utils";
 
-const seedMessages = [
+type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+};
+
+type ChatMessageProps = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+const seedMessages: ChatMessage[] = [
   {
     id: "user-1",
     role: "user",
@@ -23,11 +34,6 @@ const seedMessages = [
     content: "Share any brand colors, logos, or voiceover notes.",
   },
 ];
-
-type ChatMessageProps = {
-  role: "user" | "assistant";
-  content: string;
-};
 
 function ChatMessage({ role, content }: ChatMessageProps) {
   const isUser = role === "user";

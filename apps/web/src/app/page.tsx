@@ -12,7 +12,7 @@ export default function Home() {
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
-      router.push('/app');
+      router.push('/waitlist');
     }
   }, [isLoaded, isSignedIn, router]);
   const navItems = [
@@ -26,10 +26,10 @@ export default function Home() {
     <div className="min-h-screen">
       <HeroSection
         heading="Create video demo with plain English"
-        tagline="Turn scripts and assets into ready-to-share product updates. No video editing skills required."
+        tagline="Turn scripts and assets into videos. No video editing skills required."
         buttonText="Get Started"
         buttonHref="/sign-up"
-        videoUrl="/SkillsAnnouncement.mp4"
+        videoUrl="/SRD1EkzoRGaw7_Gm.mp4"
         videoAutoPlay={true}
         videoLoop={true}
         navItems={navItems}
