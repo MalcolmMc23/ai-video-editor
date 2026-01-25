@@ -2,8 +2,19 @@
 
 import { HeroSection } from "@/components/HeroSection";
 import Footer from "@/components/Footer";
+import { useUser } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function Home() {
+  const { isSignedIn, isLoaded } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isLoaded && isSignedIn) {
+      router.push('/app');
+    }
+  }, [isLoaded, isSignedIn, router]);
   const navItems = [
     { id: 'home', label: 'Home', href: '/' },
     { id: 'about', label: 'About', href: '#about-section' },

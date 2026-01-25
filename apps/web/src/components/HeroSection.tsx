@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import Link from 'next/link';
+import { useClerk, useUser } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 
 // Helper to parse 'rgb(r, g, b)' or 'rgba(r, g, b, a)' string to {r, g, b}
 const parseRgbColor = (colorString: string | null): { r: number; g: number; b: number } | null => {
@@ -105,7 +107,11 @@ const HeroSection = ({
     const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
     const animationFrameIdRef = useRef<number | null>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const [showVideo, setShowVideo] = useState(false);
+    const { openSignIn, loaded } = useClerk();
+    const { isSignedIn, isLoaded: userLoaded } = useUser();
+    const router = useRouter();
 
     const resolvedCanvasColorsRef = useRef({
         strokeStyle: { r: 128, g: 128, b: 128 }, // Default mid-gray
@@ -116,6 +122,13 @@ const HeroSection = ({
         // This ensures visibility against the dark green background
         resolvedCanvasColorsRef.current.strokeStyle = { r: 255, g: 255, b: 255 }; // White for green background
     }, []);
+
+    // Redirect signed-in users to /app
+    useEffect(() => {
+        if (userLoaded && isSignedIn) {
+            router.push('/app');
+        }
+    }, [userLoaded, isSignedIn, router]);
 
     const drawArrow = useCallback(() => {
         if (!canvasRef.current || !targetRef.current || !ctxRef.current) return;
@@ -286,6 +299,23 @@ const HeroSection = ({
         }
     };
 
+    const handlePromptSubmit = useCallback(() => {
+        if (!loaded) {
+            return;
+        }
+
+        openSignIn({
+            redirectUrl: "/app",
+        });
+    }, [loaded, openSignIn]);
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handlePromptSubmit();
+        }
+    };
+
     return (
         <div className="min-h-screen flex flex-col bg-background text-foreground">
             {/* Green accent hero section with gradient - green area limited to top portion */}
@@ -346,7 +376,7 @@ const HeroSection = ({
                     <div className="mt-8 w-full max-w-3xl mx-auto px-4">
                         <div 
                             ref={targetRef as React.RefObject<HTMLDivElement>} 
-                            className="relative bg-[#171717] rounded-full border border-white/10 shadow-xl focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-xl focus-visible:border-white/10"
+                            className="relative bg-chat-box rounded-full border border-white/10 shadow-xl focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-xl focus-visible:border-white/10"
                             tabIndex={-1}
                             style={{ outline: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
                             onFocus={(e) => e.currentTarget.blur()}
@@ -372,16 +402,19 @@ const HeroSection = ({
                                 
                                 {/* Input field */}
                                 <input
+                                    ref={inputRef}
                                     type="text"
                                     placeholder="Ask AniMate to create a video demo for my..."
                                     className="flex-1 bg-transparent text-white placeholder:text-white/50 outline-none text-base sm:text-lg px-2 border-none focus:border-none focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-none focus-visible:border-none focus-visible:ring-offset-0"
                                     style={{ outline: 'none', boxShadow: 'none' }}
+                                    onKeyDown={handleKeyDown}
                                 />
                                 
                                 {/* Right controls */}
                                 <div className="flex items-center gap-2 flex-shrink-0">
                                     <button
                                         type="button"
+                                        onClick={handlePromptSubmit}
                                         className="p-2 bg-accent hover:bg-[#1a5a42] text-white rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 shadow-sm"
                                         aria-label="Submit"
                                     >

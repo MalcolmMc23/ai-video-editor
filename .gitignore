@@ -8,4 +8,5 @@ apps/**/.env.local
 apps/**/.env.*.local
 .DS_Store
 .env
+.env.local
 
