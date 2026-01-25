@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "destructive";
 type ButtonSize = "sm" | "md" | "lg";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -16,11 +16,11 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-500 text-white shadow-sm hover:bg-indigo-400 focus-visible:outline-indigo-400",
+    "bg-accent text-white shadow-sm hover:bg-[#1a5a42] hover:shadow-md active:bg-[#153d2d] active:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 focus-visible:shadow-[0_0_0_3px_rgb(23_77_56_/_0.1)] disabled:bg-neutral-border disabled:text-text-tertiary disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
   secondary:
-    "bg-slate-800 text-white hover:bg-slate-700 focus-visible:outline-slate-600",
-  ghost:
-    "border border-slate-700 text-slate-200 hover:bg-slate-900/60 focus-visible:outline-slate-500",
+    "border border-neutral-border bg-white text-text-primary shadow-sm hover:bg-neutral-bg hover:border-neutral-border hover:shadow-md active:bg-[#e8e8e8] active:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 focus-visible:shadow-[0_0_0_3px_rgb(23_77_56_/_0.1)] disabled:border-neutral-border disabled:text-neutral-border disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
+  destructive:
+    "bg-error text-white shadow-sm hover:bg-[#5a1c1c] hover:shadow-md active:bg-[#3d1212] active:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-error focus-visible:outline-offset-2 focus-visible:shadow-[0_0_0_3px_rgb(77_23_23_/_0.1)] disabled:bg-neutral-border disabled:text-text-tertiary disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -39,7 +39,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center rounded-full font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 ease-in-out",
     variantStyles[variant],
     sizeStyles[size],
     className

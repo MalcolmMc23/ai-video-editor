@@ -18,15 +18,18 @@ export default function PageLayout({
   const year = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-lg font-semibold text-white">
+    <div className="min-h-screen bg-neutral-bg text-text-primary">
+      <header className="sticky top-0 z-50 border-b border-neutral-border bg-white/95 backdrop-blur-sm shadow-sm">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
+          <Link
+            href="/"
+            className="text-xl font-semibold text-text-primary transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 focus-visible:rounded"
+          >
             AniMate
           </Link>
-          <div className="flex items-center gap-3">
+          <nav className="flex items-center gap-3">
             <SignedOut>
-              <Button href="/sign-in" variant="ghost" size="sm">
+              <Button href="/sign-in" variant="secondary" size="sm">
                 Sign in
               </Button>
               <Button href="/sign-up" size="sm">
@@ -39,26 +42,30 @@ export default function PageLayout({
               </Button>
               <UserButton afterSignOutUrl="/" />
             </SignedIn>
-          </div>
+          </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-6 py-12">
+      <main className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
         {(title || subtitle) && (
-          <div className="mb-10 space-y-3">
+          <div className="mb-16 space-y-5 lg:mb-20">
             {title && (
-              <h1 className="text-4xl font-semibold text-white">{title}</h1>
+              <h1 className="text-4xl font-semibold leading-tight tracking-tight text-text-primary lg:text-5xl lg:leading-tight">
+                {title}
+              </h1>
             )}
             {subtitle && (
-              <p className="max-w-2xl text-base text-slate-400">{subtitle}</p>
+              <p className="max-w-2xl text-lg leading-relaxed text-text-secondary lg:text-xl lg:leading-relaxed">
+                {subtitle}
+              </p>
             )}
           </div>
         )}
         {children}
       </main>
-      <footer className="border-t border-slate-800">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-neutral-border bg-white">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-10 text-sm text-text-tertiary sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p>© {year} AniMate. All rights reserved.</p>
-          <p>Built for fast product launches.</p>
+          <p className="text-text-secondary">Built for fast product launches.</p>
         </div>
       </footer>
     </div>
