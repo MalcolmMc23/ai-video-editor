@@ -165,3 +165,24 @@ textarea {
   max-width: 28rem !important;
   width: 100% !important;
 }
+
+/* Prevent text selection on Clerk elements */
+.cl-rootBox,
+.cl-card,
+.cl-modalContent,
+.cl-modalBackdrop,
+[class*="cl-"] {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+/* Allow text selection only in input fields */
+.cl-rootBox input,
+.cl-rootBox textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}

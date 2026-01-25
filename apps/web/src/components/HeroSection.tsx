@@ -109,6 +109,7 @@ const HeroSection = ({
     const videoRef = useRef<HTMLVideoElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const [showVideo, setShowVideo] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const { openSignIn, loaded } = useClerk();
     const { isSignedIn, isLoaded: userLoaded } = useUser();
     const router = useRouter();
@@ -129,6 +130,65 @@ const HeroSection = ({
             router.push('/app');
         }
     }, [userLoaded, isSignedIn, router]);
+
+    // Detect when Clerk modal is actually open and visible
+    useEffect(() => {
+        let timeoutId: NodeJS.Timeout;
+        
+        const checkModal = () => {
+            // Clear any pending checks
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+            
+            timeoutId = setTimeout(() => {
+                // With routing="virtual", Clerk creates elements when openSignIn() is called
+                // Look for backdrop AND content together - both must be visible
+                const backdrop = document.querySelector('.cl-modalBackdrop');
+                const content = document.querySelector('.cl-modalContent, .cl-rootBox');
+                
+                let modalIsOpen = false;
+                
+                if (backdrop && content) {
+                    const backdropStyle = window.getComputedStyle(backdrop);
+                    const contentStyle = window.getComputedStyle(content);
+                    
+                    // Both must be visible and positioned correctly
+                    const backdropVisible = 
+                        backdropStyle.display !== 'none' &&
+                        backdropStyle.visibility !== 'hidden' &&
+                        parseFloat(backdropStyle.opacity) > 0;
+                    
+                    const contentVisible = 
+                        contentStyle.display !== 'none' &&
+                        contentStyle.visibility !== 'hidden';
+                    
+                    modalIsOpen = backdropVisible && contentVisible;
+                }
+                
+                setIsModalOpen(modalIsOpen);
+            }, 100);
+        };
+
+        // Check initially - should be false
+        checkModal();
+
+        // Use MutationObserver to watch for modal changes
+        const observer = new MutationObserver(checkModal);
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class', 'style'],
+        });
+
+        return () => {
+            observer.disconnect();
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+        };
+    }, []);
 
     const drawArrow = useCallback(() => {
         if (!canvasRef.current || !targetRef.current || !ctxRef.current) return;
@@ -241,7 +301,10 @@ const HeroSection = ({
         const animateLoop = () => {
             if (ctx && canvas) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                drawArrow();
+                // Only draw arrow if modal is not open
+                if (!isModalOpen) {
+                    drawArrow();
+                }
             }
             animationFrameIdRef.current = requestAnimationFrame(animateLoop);
         };
@@ -255,7 +318,7 @@ const HeroSection = ({
                 cancelAnimationFrame(animationFrameIdRef.current);
             }
         };
-    }, [drawArrow]);
+    }, [drawArrow, isModalOpen]);
 
     useEffect(() => {
         const videoElement = videoRef.current;
