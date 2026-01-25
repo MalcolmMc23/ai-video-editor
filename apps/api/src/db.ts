@@ -32,6 +32,20 @@ export async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS idx_users_stripe_customer_id
     ON users (stripe_customer_id);
   `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS waitlist (
+      id SERIAL PRIMARY KEY,
+      clerk_user_id TEXT UNIQUE NOT NULL,
+      email TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS idx_waitlist_clerk_user_id
+    ON waitlist (clerk_user_id);
+  `);
 }
 
 type UpsertUserInput = {
@@ -98,6 +112,36 @@ export async function updateSubscriptionStatusByStripeCustomerId(
       RETURNING clerk_user_id, email, stripe_customer_id, subscription_status;
     `,
     [stripeCustomerId, subscriptionStatus]
+  );
+
+  return result.rows[0] ?? null;
+}
+
+export type WaitlistRecord = {
+  id: number;
+  clerk_user_id: string;
+  email: string | null;
+  created_at: Date;
+};
+
+type AddToWaitlistInput = {
+  clerkUserId: string;
+  email?: string | null;
+};
+
+export async function addToWaitlist({
+  clerkUserId,
+  email = null,
+}: AddToWaitlistInput): Promise<WaitlistRecord | null> {
+  const result = await pool.query<WaitlistRecord>(
+    `
+      INSERT INTO waitlist (clerk_user_id, email)
+      VALUES ($1, $2)
+      ON CONFLICT (clerk_user_id)
+      DO NOTHING
+      RETURNING id, clerk_user_id, email, created_at;
+    `,
+    [clerkUserId, email]
   );
 
   return result.rows[0] ?? null;

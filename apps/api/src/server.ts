@@ -3,7 +3,7 @@ import "dotenv/config";
 import cors from "cors";
 import express from "express";
 
-import { ensureSchema, upsertUser } from "./db";
+import { ensureSchema, upsertUser, addToWaitlist } from "./db";
 
 const webAppUrl = process.env.WEB_APP_URL ?? "http://localhost:3000";
 const databaseUrl = process.env.DATABASE_URL;
@@ -44,6 +44,39 @@ app.get("/subscription", async (req, res) => {
   return res.json({
     subscriptionStatus: user?.subscription_status ?? null,
   });
+});
+
+app.post("/waitlist", async (req, res) => {
+  const { clerkUserId, email } = req.body;
+
+  if (!clerkUserId) {
+    return res.status(400).json({ error: "Missing clerkUserId" });
+  }
+
+  try {
+    const waitlistEntry = await addToWaitlist({
+      clerkUserId,
+      email: email || null,
+    });
+
+    if (!waitlistEntry) {
+      // User is already on the waitlist
+      return res.json({
+        message: "Already on waitlist",
+        alreadyExists: true,
+      });
+    }
+
+    return res.json({
+      message: "Successfully added to waitlist",
+      waitlistEntry,
+    });
+  } catch (error) {
+    console.error("Error adding to waitlist:", error);
+    return res.status(500).json({
+      error: "Failed to add to waitlist",
+    });
+  }
 });
 
 // API uses a fixed port (4000) when running alongside Next.js
