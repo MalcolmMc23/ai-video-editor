@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { UserButton } from "@clerk/nextjs";
 
 const projects = [
   "Spring Launch Teaser",
@@ -105,7 +106,13 @@ export default async function AppPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="grid min-h-screen grid-cols-1 gap-4 p-4 lg:grid-cols-[260px_1fr] lg:gap-6 lg:p-6">
+      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 py-3 lg:px-6">
+        <h1 className="text-lg font-semibold text-foreground">AniMate</h1>
+        <div className="flex items-center">
+          <UserButton afterSignOutUrl="/" />
+        </div>
+      </header>
+      <main className="grid min-h-[calc(100vh-4rem)] grid-cols-1 gap-4 p-4 lg:grid-cols-[260px_1fr] lg:gap-6 lg:p-6">
         <ProjectsPanel />
         <div className="flex min-h-0 flex-col gap-4 lg:gap-6">
           <PreviewPanel />
