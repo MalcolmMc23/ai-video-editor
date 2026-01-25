@@ -1,11 +1,10 @@
 # AniMate
 
-SaaS MVP monorepo: Next.js web app, Express API, Clerk auth, Stripe billing,
-and Railway Postgres.
+SaaS MVP monorepo: Next.js web app, Express API, Clerk auth, and Railway Postgres.
 
 ## Apps
 - `apps/web`: Next.js App Router + Tailwind + Clerk
-- `apps/api`: Express API for Stripe + Postgres
+- `apps/api`: Express API + Postgres
 
 ## Local development
 1) Install dependencies:
@@ -29,14 +28,6 @@ and Railway Postgres.
 - `WEB_APP_URL` (e.g. `http://localhost:3000`)
 - `DATABASE_URL`
 - `DATABASE_SSL` (`true` on Railway)
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
-- `STRIPE_PRICE_ID`
-
-## Stripe webhooks (local)
-```
-stripe listen --forward-to localhost:4000/webhooks/stripe
-```
 
 ## Railway deployment
 Create two services from the repo root and use `pnpm --filter` commands.
@@ -44,8 +35,7 @@ Create two services from the repo root and use `pnpm --filter` commands.
 ### API service
 - Build command: `pnpm install --frozen-lockfile && pnpm --filter @animate/api build`
 - Start command: `pnpm --filter @animate/api start`
-- Env: `DATABASE_URL`, `DATABASE_SSL=true`, `STRIPE_SECRET_KEY`,
-  `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, `WEB_APP_URL`
+- Env: `DATABASE_URL`, `DATABASE_SSL=true`, `WEB_APP_URL`
 
 ### Web service
 - Build command: `pnpm install --frozen-lockfile && pnpm --filter web build`

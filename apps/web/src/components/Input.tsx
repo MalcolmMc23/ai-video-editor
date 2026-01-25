@@ -1,5 +1,5 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
-import { forwardRef } from "react";
+import type { InputHTMLAttributes } from "react";
+import { forwardRef, useId } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,8 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, error, errorMessage, label, helperText, id, ...props }, ref) => {
-    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    const generatedId = useId();
+    const inputId = id || generatedId;
     
     return (
       <div className="w-full">

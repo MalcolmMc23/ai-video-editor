@@ -16,6 +16,26 @@
   --background: var(--neutral-background);
   --foreground: var(--text-primary);
   
+  /* Shadcn / Component Compatibility Layer */
+  --card: #ffffff;
+  --card-foreground: var(--text-primary);
+  --popover: #ffffff;
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: var(--text-tertiary);
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: var(--error-destructive);
+  --destructive-foreground: #ffffff;
+  --border: var(--neutral-border);
+  --input: var(--neutral-border);
+  --ring: var(--accent-primary);
+  --radius: 0.5rem;
+
   /* Typography Scale */
   --font-size-xs: 0.75rem;    /* 12px */
   --font-size-sm: 0.875rem;   /* 14px */
@@ -54,12 +74,39 @@
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-tertiary: var(--text-tertiary);
+  
+  /* Shadcn Colors */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  /* Overwrite accent to use the shadcn definition if needed, or keep existing. 
+     The component uses bg-accent/10. 
+     To avoid conflict with existing --color-accent (which is green), 
+     I will add --color-accent-secondary for the greyish accent 
+     BUT the component expects 'accent'. 
+     Let's map 'accent' to the existing primary accent for now, as that fits the brand.
+  */
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 * {
   box-sizing: border-box;
+  border-color: var(--border); /* Default border color for shadcn */
 }
 
 body {
