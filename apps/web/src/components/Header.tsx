@@ -4,11 +4,11 @@ import Button from "./Button";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-border bg-white/95 backdrop-blur-sm shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm shadow-sm">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
         <Link
           href="/"
-          className="text-xl font-semibold text-text-primary transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 focus-visible:rounded"
+          className="text-xl font-semibold text-foreground transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 focus-visible:rounded"
         >
           AniMate
         </Link>

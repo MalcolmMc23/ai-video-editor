@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <HeroSection
-        heading="Ship polished product videos in minutes"
+        heading="Create video demo just with plain English."
         tagline="Turn scripts and assets into ready-to-share product updates. No video editing skills required."
         buttonText="Get Started"
         buttonHref="/sign-up"

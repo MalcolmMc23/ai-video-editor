@@ -46,7 +46,9 @@ app.get("/subscription", async (req, res) => {
   });
 });
 
-const port = Number(process.env.PORT) || 4000;
+// API uses a fixed port (4000) when running alongside Next.js
+// Next.js will use Railway's PORT env var automatically
+const port = Number(process.env.API_PORT) || 4000;
 
 ensureSchema()
   .then(() => {
