@@ -149,16 +149,25 @@ const HeroSection = ({
         const distanceToCenter = Math.sqrt((x0 - cx)**2 + (y0 - cy)**2);
         const targetRadius = Math.max(rect.width, rect.height) / 2;
         
-        // Show arrow when cursor is closer - opacity increases as cursor gets closer
-        // Hide when very close (within 100px) to avoid overlap with the text box
+        // Check if cursor is hovering over the entire text box element
+        const isOverTarget = x0 >= rect.left && x0 <= rect.right && y0 >= rect.top && y0 <= rect.bottom;
+        
+        // Declare opacity variable
         let opacity = 0;
-        if (distanceToCenter > 100) {
-            // Opacity increases as cursor gets closer to the text box
-            // Maximum visibility when cursor is moderately close (200-500px)
-            const maxDistance = 600;
-            const minDistance = 100;
-            const normalizedDistance = Math.min(1, Math.max(0, (maxDistance - distanceToCenter) / (maxDistance - minDistance)));
-            opacity = normalizedDistance * 0.85; // Max opacity 0.85
+        
+        // If cursor is over the chat box, fade away completely
+        if (isOverTarget) {
+            opacity = 0; // Completely fade away when cursor is over the chat box
+        } else {
+            // Calculate base opacity based on distance when cursor is NOT over the box
+            if (distanceToCenter > 100) {
+                const maxDistance = 600;
+                const minDistance = 100;
+                const normalizedDistance = Math.min(1, Math.max(0, (maxDistance - distanceToCenter) / (maxDistance - minDistance)));
+                opacity = normalizedDistance * 0.85; // Max opacity 0.85
+            } else {
+                opacity = 0;
+            }
         } 
 
         const arrowColor = resolvedCanvasColorsRef.current.strokeStyle;
@@ -281,13 +290,13 @@ const HeroSection = ({
         <div className="min-h-screen flex flex-col bg-background text-foreground">
             {/* Green accent hero section with gradient - green area limited to top portion */}
             <div className="bg-gradient-to-b from-[#174D38] via-[#174D38] to-transparent text-white pb-24">
-                <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
-                    {navItems.map((item) => {
-                        const commonProps = {
-                            key: item.id,
-                            className: "py-2 px-3 sm:px-4 rounded-md text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-150 ease-in-out whitespace-nowrap",
-                            onClick: item.onClick,
-                        };
+            <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
+                {navItems.map((item) => {
+                    const { key, ...commonProps } = {
+                        key: item.id,
+                        className: "py-2 px-3 sm:px-4 rounded-md text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-150 ease-in-out whitespace-nowrap",
+                        onClick: item.onClick,
+                    };
                     if (item.href) {
                         // Use Next.js Link for internal routes (starting with '/')
                         // Use regular anchor for hash links or external links
@@ -295,6 +304,7 @@ const HeroSection = ({
                         if (isInternalLink && !item.target) {
                             return (
                                 <Link 
+                                    key={key}
                                     href={item.href} 
                                     {...commonProps}
                                 >
@@ -304,6 +314,7 @@ const HeroSection = ({
                         }
                         return (
                             <a 
+                                key={key}
                                 href={item.href} 
                                 target={item.target} 
                                 rel={item.target === '_blank' ? 'noopener noreferrer' : undefined} 
@@ -314,7 +325,7 @@ const HeroSection = ({
                         );
                     }
                     return (
-                        <button type="button" {...commonProps}>
+                        <button key={key} type="button" {...commonProps}>
                             {item.label}
                         </button>
                     );
@@ -333,7 +344,13 @@ const HeroSection = ({
 
                     {/* Prompt Text Box - Lovable style */}
                     <div className="mt-8 w-full max-w-3xl mx-auto px-4">
-                        <div ref={targetRef as React.RefObject<HTMLDivElement>} className="relative bg-[#171717] rounded-full border border-white/10 shadow-xl">
+                        <div 
+                            ref={targetRef as React.RefObject<HTMLDivElement>} 
+                            className="relative bg-[#171717] rounded-full border border-white/10 shadow-xl focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-xl focus-visible:border-white/10"
+                            tabIndex={-1}
+                            style={{ outline: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
+                            onFocus={(e) => e.currentTarget.blur()}
+                        >
                             <div className="flex items-center gap-3 px-6 py-4 sm:py-5">
                                 {/* Left controls */}
                                 <div className="flex items-center gap-2 flex-shrink-0">
