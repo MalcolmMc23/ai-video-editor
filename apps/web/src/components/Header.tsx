@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
-export default function Header() {
+interface HeaderProps {
+  variant?: "default" | "green";
+}
+
+export default function Header({ variant = "default" }: HeaderProps) {
+  const isGreen = variant === "green";
+  
   return (
     <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
       <Link
         href="/"
-        className="text-xl font-semibold text-foreground transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 focus-visible:rounded"
+        className={`text-xl font-semibold transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:rounded ${
+          isGreen 
+            ? "text-white focus-visible:outline-white/50" 
+            : "text-foreground focus-visible:outline-ring"
+        }`}
       >
         AniMate
       </Link>
@@ -14,13 +24,21 @@ export default function Header() {
         <SignedOut>
           <Link
             href="/sign-in"
-            className="py-2 px-3 sm:px-4 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring transition-colors duration-150 ease-in-out whitespace-nowrap"
+            className={`py-2 px-3 sm:px-4 rounded-md transition-colors duration-150 ease-in-out whitespace-nowrap focus:outline-none focus:ring-2 ${
+              isGreen
+                ? "text-white/80 hover:text-white hover:bg-white/10 focus:ring-white/50"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:ring-ring"
+            }`}
           >
             Sign in
           </Link>
           <Link
             href="/sign-up"
-            className="py-2 px-3 sm:px-4 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring transition-colors duration-150 ease-in-out whitespace-nowrap"
+            className={`py-2 px-3 sm:px-4 rounded-md transition-colors duration-150 ease-in-out whitespace-nowrap focus:outline-none focus:ring-2 ${
+              isGreen
+                ? "text-white/80 hover:text-white hover:bg-white/10 focus:ring-white/50"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:ring-ring"
+            }`}
           >
             Get started
           </Link>
@@ -28,7 +46,11 @@ export default function Header() {
         <SignedIn>
           <Link
             href="/app"
-            className="py-2 px-3 sm:px-4 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring transition-colors duration-150 ease-in-out whitespace-nowrap"
+            className={`py-2 px-3 sm:px-4 rounded-md transition-colors duration-150 ease-in-out whitespace-nowrap focus:outline-none focus:ring-2 ${
+              isGreen
+                ? "text-white/80 hover:text-white hover:bg-white/10 focus:ring-white/50"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:ring-ring"
+            }`}
           >
             Dashboard
           </Link>
