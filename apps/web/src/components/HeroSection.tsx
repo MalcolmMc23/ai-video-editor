@@ -306,6 +306,7 @@ const HeroSection = ({
 
         openSignIn({
             redirectUrl: "/app",
+            fallbackRedirectUrl: "/app",
         });
     }, [loaded, openSignIn]);
 

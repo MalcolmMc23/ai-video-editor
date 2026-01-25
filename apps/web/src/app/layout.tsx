@@ -31,8 +31,8 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
           suppressHydrationWarning
         >
-          <ClerkModal />
           {children}
+          <ClerkModal />
         </body>
       </html>
     </ClerkProvider>
