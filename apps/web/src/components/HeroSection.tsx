@@ -75,38 +75,9 @@ const HeroSection = ({
     });
 
     useEffect(() => {
-        const tempElement = document.createElement('div');
-        tempElement.style.display = 'none';
-        document.body.appendChild(tempElement);
-
-        const updateResolvedColors = () => {
-            tempElement.style.color = 'var(--foreground)';
-            const computedFgColor = getComputedStyle(tempElement).color;
-            const parsedFgColor = parseRgbColor(computedFgColor);
-            if (parsedFgColor) {
-                resolvedCanvasColorsRef.current.strokeStyle = parsedFgColor;
-            } else {
-                console.warn("HeroSection: Could not parse --foreground for canvas arrow. Using fallback.");
-                const isDarkMode = document.documentElement.classList.contains('dark');
-                resolvedCanvasColorsRef.current.strokeStyle = isDarkMode ? { r: 250, g: 250, b: 250 } : { r: 10, g: 10, b: 10 }; // Brighter fallback
-            }
-        };
-        updateResolvedColors();
-        const observer = new MutationObserver((mutationsList) => {
-            for (const mutation of mutationsList) {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'class' && mutation.target === document.documentElement) {
-                    updateResolvedColors();
-                    break;
-                }
-            }
-        });
-        observer.observe(document.documentElement, { attributes: true });
-        return () => {
-            observer.disconnect();
-            if (tempElement.parentNode) {
-                tempElement.parentNode.removeChild(tempElement);
-            }
-        };
+        // For green background hero section, use white/light color for canvas arrow
+        // This ensures visibility against the dark green background
+        resolvedCanvasColorsRef.current.strokeStyle = { r: 255, g: 255, b: 255 }; // White for green background
     }, []);
 
     const drawArrow = useCallback(() => {
@@ -257,14 +228,16 @@ const HeroSection = ({
     };
 
     return (
-        <div className="bg-background text-foreground min-h-screen flex flex-col">
-            <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
-                {navItems.map((item) => {
-                    const commonProps = {
-                        key: item.id,
-                        className: "py-2 px-3 sm:px-4 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring transition-colors duration-150 ease-in-out whitespace-nowrap",
-                        onClick: item.onClick,
-                    };
+        <div className="min-h-screen flex flex-col bg-background text-foreground">
+            {/* Green accent hero section with gradient - green area limited to top portion */}
+            <div className="bg-gradient-to-b from-[#174D38] via-[#174D38] to-transparent text-white pb-24">
+                <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
+                    {navItems.map((item) => {
+                        const commonProps = {
+                            key: item.id,
+                            className: "py-2 px-3 sm:px-4 rounded-md text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-150 ease-in-out whitespace-nowrap",
+                            onClick: item.onClick,
+                        };
                     if (item.href) {
                         // Use Next.js Link for internal routes (starting with '/')
                         // Use regular anchor for hash links or external links
@@ -298,39 +271,39 @@ const HeroSection = ({
                 })}
             </nav>
 
-            <main className="flex-grow flex flex-col items-center justify-center">
-                <div className="mt-12 sm:mt-16 lg:mt-24 flex flex-col items-center">
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-center px-4">
-                        {heading}
-                    </h1>
-                    <p className="mt-3 block text-muted-foreground text-center text-base sm:text-lg px-4 max-w-xl">
-                        {tagline}
-                    </p>
-                </div>
+                <main className="flex flex-col items-center justify-center -mt-24">
+                    <div className="mt-12 sm:mt-16 lg:mt-24 flex flex-col items-center">
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-center px-4 text-white drop-shadow-lg">
+                            {heading}
+                        </h1>
+                        <p className="mt-3 block text-white/90 text-center text-base sm:text-lg px-4 max-w-xl drop-shadow-md">
+                            {tagline}
+                        </p>
+                    </div>
 
-                <div className="mt-8 flex justify-center">
-                    {buttonHref ? (
-                        <div ref={targetRef as React.RefObject<HTMLDivElement>}>
-                            <Link
-                                href={buttonHref}
-                                className="py-2 px-4 rounded-xl border border-foreground/50 hover:border-foreground/80 text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring inline-block"
+                    <div className="mt-8 flex justify-center">
+                        {buttonHref ? (
+                            <div ref={targetRef as React.RefObject<HTMLDivElement>}>
+                                <Link
+                                    href={buttonHref}
+                                    className="py-2 px-4 rounded-xl border border-white/50 hover:border-white/80 text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 inline-block shadow-lg"
+                                >
+                                    {buttonText}
+                                </Link>
+                            </div>
+                        ) : (
+                            <button
+                                ref={targetRef as React.RefObject<HTMLButtonElement>}
+                                className="py-2 px-4 rounded-xl border border-white/50 hover:border-white/80 text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 shadow-lg"
                             >
                                 {buttonText}
-                            </Link>
-                        </div>
-                    ) : (
-                        <button
-                            ref={targetRef as React.RefObject<HTMLButtonElement>}
-                            className="py-2 px-4 rounded-xl border border-foreground/50 hover:border-foreground/80 text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
-                        >
-                            {buttonText}
-                        </button>
-                    )}
-                </div>
+                            </button>
+                        )}
+                    </div>
 
-                <div className="mt-12 lg:mt-16 w-full max-w-screen-sm mx-auto overflow-hidden px-4 sm:px-2">
-                    <div className="bg-border rounded-[2rem] p-[0.25rem]">
-                        <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-[1.75rem] bg-card flex items-center justify-center overflow-hidden">
+                    <div className="mt-12 lg:mt-16 w-full max-w-screen-sm mx-auto overflow-hidden px-4 sm:px-2">
+                        <div className="bg-white/20 rounded-[2rem] p-[0.25rem] backdrop-blur-sm">
+                            <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-[1.75rem] bg-white/10 backdrop-blur-sm flex items-center justify-center overflow-hidden shadow-xl">
                             {imageUrl && !videoAutoPlay && (
                                 <img
                                     src={imageUrl}
@@ -353,22 +326,24 @@ const HeroSection = ({
                                     }`}
                                 />
                             )}
-                            {!showVideo && !videoAutoPlay && videoUrl && imageUrl && (
-                                <button
-                                    onClick={handlePlayButtonClick}
-                                    className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 p-2 sm:p-3 bg-accent/30 hover:bg-accent/50 text-accent-foreground backdrop-blur-sm rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
-                                    aria-label="Play video"
-                                >
-                                    <PlayIcon className="w-4 h-4 sm:w-5 sm:h-6" />
-                                </button>
-                            )}
-                            {!imageUrl && !videoUrl && (
-                                <div className="text-muted-foreground italic">Card Content Area</div>
-                            )}
+                                {!showVideo && !videoAutoPlay && videoUrl && imageUrl && (
+                                    <button
+                                        onClick={handlePlayButtonClick}
+                                        className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 p-2 sm:p-3 bg-white/30 hover:bg-white/50 text-white backdrop-blur-sm rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
+                                        aria-label="Play video"
+                                    >
+                                        <PlayIcon className="w-4 h-4 sm:w-5 sm:h-6" />
+                                    </button>
+                                )}
+                                {!imageUrl && !videoUrl && (
+                                    <div className="text-white/60 italic">Card Content Area</div>
+                                )}
+                            </div>
                         </div>
                     </div>
-                </div>
-            </main>
+                </main>
+            </div>
+            {/* Spacing for rest of page - footer will be neutral */}
             <div className="h-12 sm:h-16 md:h-24"></div>
             <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-10"></canvas>
         </div>
