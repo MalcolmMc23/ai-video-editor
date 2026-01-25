@@ -166,6 +166,12 @@ textarea {
   width: 100% !important;
 }
 
+.cl-modalContent > div {
+  position: relative !important;
+  max-width: 28rem !important;
+  width: 100% !important;
+}
+
 /* Prevent text selection on Clerk elements */
 .cl-rootBox,
 .cl-card,

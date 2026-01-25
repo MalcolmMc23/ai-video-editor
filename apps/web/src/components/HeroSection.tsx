@@ -364,13 +364,19 @@ const HeroSection = ({
 
     const handlePromptSubmit = useCallback(() => {
         if (!loaded) {
+            console.log('Clerk not loaded yet');
             return;
         }
 
-        openSignIn({
-            redirectUrl: "/waitlist",
-            fallbackRedirectUrl: "/waitlist",
-        });
+        console.log('Opening sign in modal');
+        try {
+            openSignIn({
+                redirectUrl: "/waitlist",
+                fallbackRedirectUrl: "/waitlist",
+            });
+        } catch (error) {
+            console.error('Error opening sign in:', error);
+        }
     }, [loaded, openSignIn]);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -386,11 +392,38 @@ const HeroSection = ({
             <div className="bg-gradient-to-b from-[#174D38] via-[#174D38] to-transparent text-white pb-24">
             <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
                 {navItems.map((item) => {
+                    const handleClick = item.onClick || (item.id === 'get-started-nav' && item.href === '/sign-up' 
+                        ? (e: React.MouseEvent) => {
+                            e.preventDefault();
+                            console.log('Get Started clicked, loaded:', loaded);
+                            if (loaded) {
+                                try {
+                                    openSignIn({
+                                        redirectUrl: "/waitlist",
+                                        fallbackRedirectUrl: "/waitlist",
+                                    });
+                                } catch (error) {
+                                    console.error('Error opening sign in:', error);
+                                }
+                            }
+                        }
+                        : undefined);
+                    
                     const { key, ...commonProps } = {
                         key: item.id,
                         className: "py-2 px-3 sm:px-4 rounded-md text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-150 ease-in-out whitespace-nowrap",
-                        onClick: item.onClick,
+                        onClick: handleClick,
                     };
+                    
+                    // If it's the Get Started button with sign-up href, render as button to trigger modal
+                    if (item.id === 'get-started-nav' && item.href === '/sign-up') {
+                        return (
+                            <button key={key} type="button" {...commonProps}>
+                                {item.label}
+                            </button>
+                        );
+                    }
+                    
                     if (item.href) {
                         // Use Next.js Link for internal routes (starting with '/')
                         // Use regular anchor for hash links or external links
