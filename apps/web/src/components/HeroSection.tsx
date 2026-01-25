@@ -24,6 +24,43 @@ const PlayIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
     </svg>
 );
 
+// Plus Icon
+const PlusIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+);
+
+// Paperclip/Attach Icon
+const AttachIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+    </svg>
+);
+
+// Chat Icon
+const ChatIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+);
+
+// Arrow Up Icon
+const ArrowUpIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+);
+
+// Chevron Down Icon
+const ChevronDownIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+);
+
 interface NavItem {
     id: string;
     label: string;
@@ -108,8 +145,21 @@ const HeroSection = ({
         const controlY = midY + offset * t;
         
         const r = Math.sqrt((x1 - x0)**2 + (y1 - y0)**2);
-        // Increase max opacity to 1 (fully opaque) and adjust divisor for quicker ramp-up
-        const opacity = Math.min(1.0, (r - Math.max(rect.width, rect.height) / 2) / 500); 
+        // Calculate distance from cursor to center of target element
+        const distanceToCenter = Math.sqrt((x0 - cx)**2 + (y0 - cy)**2);
+        const targetRadius = Math.max(rect.width, rect.height) / 2;
+        
+        // Show arrow when cursor is closer - opacity increases as cursor gets closer
+        // Hide when very close (within 100px) to avoid overlap with the text box
+        let opacity = 0;
+        if (distanceToCenter > 100) {
+            // Opacity increases as cursor gets closer to the text box
+            // Maximum visibility when cursor is moderately close (200-500px)
+            const maxDistance = 600;
+            const minDistance = 100;
+            const normalizedDistance = Math.min(1, Math.max(0, (maxDistance - distanceToCenter) / (maxDistance - minDistance)));
+            opacity = normalizedDistance * 0.85; // Max opacity 0.85
+        } 
 
         const arrowColor = resolvedCanvasColorsRef.current.strokeStyle;
         ctx.strokeStyle = `rgba(${arrowColor.r}, ${arrowColor.g}, ${arrowColor.b}, ${opacity})`;
@@ -281,24 +331,48 @@ const HeroSection = ({
                         </p>
                     </div>
 
-                    <div className="mt-8 flex justify-center">
-                        {buttonHref ? (
-                            <div ref={targetRef as React.RefObject<HTMLDivElement>}>
-                                <Link
-                                    href={buttonHref}
-                                    className="py-2 px-4 rounded-xl border border-white/50 hover:border-white/80 text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 inline-block shadow-lg"
-                                >
-                                    {buttonText}
-                                </Link>
+                    {/* Prompt Text Box - Lovable style */}
+                    <div className="mt-8 w-full max-w-3xl mx-auto px-4">
+                        <div ref={targetRef as React.RefObject<HTMLDivElement>} className="relative bg-[#171717] rounded-full border border-white/10 shadow-xl">
+                            <div className="flex items-center gap-3 px-6 py-4 sm:py-5">
+                                {/* Left controls */}
+                                <div className="flex items-center gap-2 flex-shrink-0">
+                                    <button
+                                        type="button"
+                                        className="p-1.5 text-white/60 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
+                                        aria-label="Add"
+                                    >
+                                        <PlusIcon className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="flex items-center gap-1.5 px-3 py-1.5 text-white/60 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 text-sm"
+                                    >
+                                        <AttachIcon className="w-3.5 h-3.5" />
+                                        <span>Attach</span>
+                                    </button>
+                                </div>
+                                
+                                {/* Input field */}
+                                <input
+                                    type="text"
+                                    placeholder="Ask AniMate to create a video demo for my..."
+                                    className="flex-1 bg-transparent text-white placeholder:text-white/50 outline-none text-base sm:text-lg px-2 border-none focus:border-none focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-none focus-visible:border-none focus-visible:ring-offset-0"
+                                    style={{ outline: 'none', boxShadow: 'none' }}
+                                />
+                                
+                                {/* Right controls */}
+                                <div className="flex items-center gap-2 flex-shrink-0">
+                                    <button
+                                        type="button"
+                                        className="p-2 bg-accent hover:bg-[#1a5a42] text-white rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 shadow-sm"
+                                        aria-label="Submit"
+                                    >
+                                        <ArrowUpIcon className="w-4 h-4" />
+                                    </button>
+                                </div>
                             </div>
-                        ) : (
-                            <button
-                                ref={targetRef as React.RefObject<HTMLButtonElement>}
-                                className="py-2 px-4 rounded-xl border border-white/50 hover:border-white/80 text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 shadow-lg"
-                            >
-                                {buttonText}
-                            </button>
-                        )}
+                        </div>
                     </div>
 
                     <div className="mt-12 lg:mt-16 w-full max-w-screen-sm mx-auto overflow-hidden px-4 sm:px-2">
