@@ -289,28 +289,7 @@ export default function DemoTimelinePanel({
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 lg:p-6">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm font-medium text-white">Sequence 01</h3>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-white/70">
-            <span>{durationLabel}</span>
-            <label className="flex items-center gap-2">
-              <span className="text-xs text-white/70">Clip Duration</span>
-              <input
-                type="number"
-                min={minDuration}
-                max={timelineLength}
-                value={selectedTrack?.duration ?? minDuration}
-                onChange={(event) => handleDurationChange(event.target.value)}
-                aria-label="Track duration"
-                className="h-7 w-16 rounded-md bg-[#282825] px-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-accent"
-              />
-            </label>
-          </div>
-        </div>
-
+      <div className="flex-1 overflow-y-auto p-4 lg:px-6 lg:pt-0 lg:pb-6">
         <div className="rounded-2xl bg-[#282825] p-3">
           <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4">
             <div className="space-y-4 pt-1">
