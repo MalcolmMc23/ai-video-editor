@@ -60,7 +60,7 @@ export default function DemoEditorShell() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-chat-box text-white">
       <div className="shrink-0">
         <DemoTopBar />
       </div>
@@ -70,8 +70,8 @@ export default function DemoEditorShell() {
           className="relative hidden min-h-0 flex-col lg:flex"
           style={{ width: chatWidth }}
         >
-          <div className="flex h-full flex-col p-4 pr-0 lg:px-6 lg:pb-6 lg:pt-3 lg:pr-3">
-            <AiChatPanel className="min-h-0 flex-1 rounded-3xl shadow-sm" />
+          <div className="flex h-full flex-col">
+            <AiChatPanel variant="embedded" className="min-h-0 flex-1" />
           </div>
           {/* Horizontal Resize Handle */}
           <div
@@ -86,7 +86,7 @@ export default function DemoEditorShell() {
 
         {/* Mobile View Chat (fallback) */}
         <div className="p-4 lg:hidden">
-            <AiChatPanel className="h-[400px] rounded-3xl shadow-sm" />
+            <AiChatPanel variant="embedded" className="h-[400px]" />
         </div>
 
         {/* Main Content Area */}

@@ -19,6 +19,7 @@ type ChatMessageProps = {
 
 type AiChatPanelProps = {
   className?: string;
+  variant?: "default" | "embedded";
 };
 
 const seedMessages: ChatMessage[] = [
@@ -58,7 +59,7 @@ function ChatMessage({ role, content }: ChatMessageProps) {
   );
 }
 
-export default function AiChatPanel({ className }: AiChatPanelProps) {
+export default function AiChatPanel({ className, variant = "default" }: AiChatPanelProps) {
   const [draft, setDraft] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -69,7 +70,9 @@ export default function AiChatPanel({ className }: AiChatPanelProps) {
   return (
     <section
       className={cn(
-        "flex flex-col rounded-2xl border border-border bg-chat-box p-4 text-white lg:p-5",
+        "flex flex-col text-white",
+        variant === "default" && "rounded-2xl border border-border bg-chat-box p-4 lg:p-5",
+        variant === "embedded" && "bg-transparent border-none shadow-none p-4 lg:p-5",
         className
       )}
     >

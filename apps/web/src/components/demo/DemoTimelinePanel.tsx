@@ -263,7 +263,7 @@ export default function DemoTimelinePanel({
   };
 
   return (
-    <section className="flex h-full flex-col bg-card">
+    <section className="flex h-full flex-col">
       {/* Toolbar */}
       <div className="flex h-12 shrink-0 items-center justify-between border-b border-border bg-white px-4 lg:px-6">
         <div className="flex w-32 items-center gap-2">

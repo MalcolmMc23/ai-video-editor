@@ -8,7 +8,7 @@ type DemoVideoPanelProps = {
 
 export default function DemoVideoPanel({ isPlaying }: DemoVideoPanelProps) {
   return (
-    <section className="flex h-full flex-col bg-card p-4 lg:p-6">
+    <section className="flex h-full flex-col p-4 lg:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="rounded-full border border-border bg-white px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
