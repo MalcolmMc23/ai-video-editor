@@ -13,14 +13,14 @@ export default function VideoCanvas({
 }: VideoCanvasProps) {
   if (!src) {
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-xl border border-border bg-background">
+      <div className="flex h-full w-full items-center justify-center rounded-xl bg-[#1C1C1C]">
         <p className="text-sm text-muted-foreground">{emptyState}</p>
       </div>
     );
   }
 
   return (
-    <div className="h-full w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="h-full w-full overflow-hidden rounded-xl bg-[#1C1C1C]">
       <video
         className="h-full w-full object-contain"
         controls

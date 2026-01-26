@@ -49,7 +49,7 @@ function ChatMessage({ role, content }: ChatMessageProps) {
         className={cn(
           "max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm",
           isUser
-            ? "bg-white text-text-primary"
+            ? "bg-[#282825] text-white"
             : "bg-white/10 text-white"
         )}
       >
@@ -110,7 +110,7 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
           placeholder="Describe the video you want to make..."
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          className="min-h-[88px] bg-white/95 text-text-primary pr-12 resize-none"
+          className="min-h-[88px] !bg-[#282825] !text-white placeholder:!text-white/50 pr-12 resize-none !border-0 focus:!border-0 focus:!ring-2 focus:!ring-accent"
         />
         <button
           type="submit"

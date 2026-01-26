@@ -60,7 +60,7 @@ export default function DemoEditorShell() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-chat-box text-white">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#1C1C1C] text-white">
       <div className="shrink-0">
         <DemoTopBar />
       </div>
@@ -93,7 +93,7 @@ export default function DemoEditorShell() {
         <div className="flex min-h-0 flex-1 flex-col p-4 lg:pr-3 lg:pb-3 lg:pt-3 lg:pl-3">
             <section
             ref={containerRef}
-            className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
+            className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-[#282825]"
             >
             <div
                 style={{ height: `${videoParams.heightPercent}%` }}
@@ -104,7 +104,7 @@ export default function DemoEditorShell() {
 
             {/* Vertical Resize Handle */}
             <div
-                className="z-10 flex h-3 w-full cursor-row-resize items-center justify-center border-y border-border bg-neutral-bg hover:bg-accent/10"
+                className="z-10 flex h-3 w-full cursor-row-resize items-center justify-center bg-[#1C1C1C] hover:bg-accent/10"
                 onPointerDown={handleResizePointerDown}
                 onPointerMove={handleResizePointerMove}
                 onPointerUp={handleResizePointerUp}

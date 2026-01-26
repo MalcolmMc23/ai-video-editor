@@ -265,16 +265,16 @@ export default function DemoTimelinePanel({
   return (
     <section className="flex h-full flex-col">
       {/* Toolbar */}
-      <div className="flex h-12 shrink-0 items-center justify-between border-b border-border bg-white px-4 lg:px-6">
+      <div className="flex h-12 shrink-0 items-center justify-between bg-[#282825] px-4 lg:px-6 text-white">
         <div className="flex w-32 items-center gap-2">
            {/* Timecode or spacer */}
-           <span className="font-mono text-xs text-muted-foreground">00:00.00</span>
+           <span className="font-mono text-xs text-white/70">00:00.00</span>
         </div>
         
         <div className="flex items-center gap-2">
             <button
                 type="button"
-                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-neutral-bg text-foreground transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors"
                 onClick={onPlayToggle}
             >
                 {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
@@ -292,12 +292,12 @@ export default function DemoTimelinePanel({
       <div className="flex-1 overflow-y-auto p-4 lg:p-6">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-medium text-foreground">Sequence 01</h3>
+            <h3 className="text-sm font-medium text-white">Sequence 01</h3>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-white/70">
             <span>{durationLabel}</span>
             <label className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground">Clip Duration</span>
+              <span className="text-xs text-white/70">Clip Duration</span>
               <input
                 type="number"
                 min={minDuration}
@@ -305,19 +305,19 @@ export default function DemoTimelinePanel({
                 value={selectedTrack?.duration ?? minDuration}
                 onChange={(event) => handleDurationChange(event.target.value)}
                 aria-label="Track duration"
-                className="h-7 w-16 rounded-md border border-neutral-border bg-white px-2 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+                className="h-7 w-16 rounded-md bg-[#282825] px-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </label>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-white p-3">
+        <div className="rounded-2xl bg-[#282825] p-3">
           <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4">
             <div className="space-y-4 pt-1">
               {tracks.map((track) => (
                 <div
                   key={track.id}
-                  className="flex h-9 items-center text-xs text-muted-foreground"
+                  className="flex h-9 items-center text-xs text-white/70"
                 >
                   {track.label}
                 </div>
@@ -333,16 +333,16 @@ export default function DemoTimelinePanel({
                   <div
                     key={track.id}
                     data-testid="demo-track"
-                    className="relative h-9 rounded-full border border-border bg-neutral-bg"
+                    className="relative h-9 rounded-full bg-[#1C1C1C]"
                     onClick={() => setSelectedTrackId(track.id)}
                   >
                     <div
                       className={cn(
-                        "absolute top-0 flex h-full items-center rounded-full border text-[10px] text-text-secondary",
+                        "absolute top-0 flex h-full items-center rounded-full text-[10px] text-white",
                         "cursor-grab touch-none px-3",
                         isSelected
-                          ? "border-accent bg-accent/15"
-                          : "border-border bg-white"
+                          ? "bg-accent/15"
+                          : "bg-[#282825]"
                       )}
                       style={{
                         left: `${left}%`,

@@ -16,7 +16,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     ref
   ) => {
     const generatedId = useId();
-    const textareaId = id || generatedId;
+    // Only use ID if we actually need it (for labels, error messages, etc.) or if one is provided
+    const needsId = id || label || errorMessage || helperText;
+    const textareaId = needsId ? (id || generatedId) : undefined;
 
     return (
       <div className="w-full">
@@ -30,7 +32,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
         <textarea
           ref={ref}
-          id={textareaId}
+          {...(textareaId && { id: textareaId })}
           className={cn(
             "min-h-[96px] w-full resize-none rounded-lg border px-4 py-3 text-sm transition-all duration-150 ease-in-out",
             "bg-white text-text-primary placeholder:text-text-tertiary shadow-sm",
