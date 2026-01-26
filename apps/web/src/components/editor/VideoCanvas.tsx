@@ -22,7 +22,7 @@ export default function VideoCanvas({
   return (
     <div className="h-full w-full overflow-hidden rounded-xl border border-border bg-background">
       <video
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain"
         controls
         playsInline
         preload="metadata"

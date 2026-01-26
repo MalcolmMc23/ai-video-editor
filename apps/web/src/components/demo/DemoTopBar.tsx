@@ -14,7 +14,7 @@ export default function DemoTopBar() {
             alt="AniMate"
             width={120}
             height={32}
-            className="h-6 w-auto"
+            className="h-8 w-auto"
             priority
           />
           <nav className="flex items-center gap-1.5 text-xs text-white/70">

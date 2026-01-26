@@ -90,7 +90,7 @@ export default function DemoEditorShell() {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex min-h-0 flex-1 flex-col p-4 lg:px-6 lg:pb-6 lg:pt-3 lg:pl-3">
+        <div className="flex min-h-0 flex-1 flex-col p-4 lg:pr-3 lg:pb-3 lg:pt-3 lg:pl-3">
             <section
             ref={containerRef}
             className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm"

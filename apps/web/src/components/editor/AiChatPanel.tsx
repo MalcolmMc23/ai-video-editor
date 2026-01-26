@@ -88,7 +88,7 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
       className={cn(
         "flex flex-col text-white",
         variant === "default" && "rounded-2xl border border-border bg-chat-box p-4 lg:p-5",
-        variant === "embedded" && "bg-transparent border-none shadow-none p-4 lg:p-5",
+        variant === "embedded" && "bg-transparent border-none shadow-none px-4 pt-4 pb-3 lg:px-5 lg:pt-5 lg:pb-3",
         className
       )}
     >
