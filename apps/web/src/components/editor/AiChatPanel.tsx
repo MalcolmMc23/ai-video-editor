@@ -22,42 +22,26 @@ type AiChatPanelProps = {
   variant?: "default" | "embedded";
 };
 
-const seedMessages: ChatMessage[] = [
-  {
-    id: "user-1",
-    role: "user",
-    content: "Create a 30 second product launch for AniMate.",
-  },
-  {
-    id: "assistant-1",
-    role: "assistant",
-    content: "Got it. I will draft a storyboard and timeline.",
-  },
-  {
-    id: "assistant-2",
-    role: "assistant",
-    content: "Share any brand colors, logos, or voiceover notes.",
-  },
-];
 
 function ChatMessage({ role, content }: ChatMessageProps) {
   const isUser = role === "user";
 
+  if (isUser) {
+    // User messages: keep the bubble/text message style
+    return (
+      <div className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm bg-[#282825] text-white">
+          {content}
+        </div>
+      </div>
+    );
+  }
+
+  // AI messages: render as plain markdown without bubble styling
   return (
-    <div className={cn("flex", isUser ? "justify-end" : "justify-start")}>
-      <div
-        className={cn(
-          "max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm",
-          isUser
-            ? "bg-[#282825] text-white"
-            : "bg-white/10 text-white"
-        )}
-      >
-        {isUser ? (
-          content
-        ) : (
-          <MarkdownMessage content={content} />
-        )}
+    <div className="flex justify-start">
+      <div className="w-full">
+        <MarkdownMessage content={content} />
       </div>
     </div>
   );
@@ -65,12 +49,11 @@ function ChatMessage({ role, content }: ChatMessageProps) {
 
 export default function AiChatPanel({ className, variant = "default" }: AiChatPanelProps) {
   const [draft, setDraft] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>(seedMessages);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submitMessage = async () => {
     if (!draft.trim() || isStreaming) return;
 
     const userMessage: ChatMessage = {
@@ -178,6 +161,11 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
     }
   };
 
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    submitMessage();
+  };
+
   return (
     <section
       className={cn(
@@ -205,6 +193,12 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
           placeholder="Describe the video you want to make..."
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              submitMessage();
+            }
+          }}
           className="min-h-[88px] !bg-[#282825] !text-white placeholder:!text-white/50 pr-12 resize-none !border-0 focus:!border-0 focus:!ring-2 focus:!ring-accent"
         />
         <button
