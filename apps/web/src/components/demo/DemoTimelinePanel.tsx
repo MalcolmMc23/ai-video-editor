@@ -338,11 +338,11 @@ export default function DemoTimelinePanel({
                   >
                     <div
                       className={cn(
-                        "absolute top-0 flex h-full items-center rounded-full text-[10px] text-white",
+                        "absolute top-0 flex h-full items-center rounded-l-full text-[10px] text-white",
                         "cursor-grab touch-none px-3",
                         isSelected
-                          ? "bg-accent/15"
-                          : "bg-[#282825]"
+                          ? "bg-[#4D1717]/15"
+                          : "bg-accent/15"
                       )}
                       style={{
                         left: `${left}%`,
@@ -358,8 +358,10 @@ export default function DemoTimelinePanel({
                       Clip
                       <div
                         className={cn(
-                          "absolute right-0 top-0 h-full w-2 cursor-ew-resize rounded-r-full",
-                          isSelected ? "bg-accent/30" : "bg-neutral-border/70"
+                          "absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize rounded-r-full",
+                          isSelected 
+                            ? "bg-[#4D1717]" 
+                            : "bg-accent"
                         )}
                         onPointerDown={(event) =>
                           handleResizePointerDown(event, track)

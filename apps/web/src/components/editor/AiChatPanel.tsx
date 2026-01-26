@@ -115,23 +115,22 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
         <button
           type="submit"
           className={cn(
-            "absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
+            "absolute bottom-3 right-3 flex h-5 w-5 items-center justify-center rounded-full transition-colors",
             draft.trim() 
-              ? "bg-accent text-white hover:bg-[#1a5a42]" 
-              : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
+              ? "bg-[#92928E] text-white hover:bg-[#7a7a76]" 
+              : "bg-[#92928E]/50 text-white/50 cursor-not-allowed"
           )}
           disabled={!draft.trim()}
         >
           <svg 
-            width="16" 
-            height="16" 
+            width="24" 
+            height="24" 
             viewBox="0 0 16 16" 
             fill="none" 
             xmlns="http://www.w3.org/2000/svg"
-            className="translate-x-[-1px] translate-y-[1px]"
           >
             <path 
-              d="M3.33331 8.00004H12.6666M12.6666 8.00004L8.66665 4.00004M12.6666 8.00004L8.66665 12" 
+              d="M8 12.6667V3.33337M8 3.33337L4 7.33337M8 3.33337L12 7.33337" 
               stroke="currentColor" 
               strokeWidth="1.5" 
               strokeLinecap="round" 
