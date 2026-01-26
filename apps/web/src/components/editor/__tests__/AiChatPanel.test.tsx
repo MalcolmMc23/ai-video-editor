@@ -21,6 +21,7 @@ describe("AiChatPanel", () => {
     expect(
       screen.getByPlaceholderText("Describe the video you want to make...")
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Send" })).toBeInTheDocument();
+    // The send button now uses an icon instead of text
+    expect(screen.getByRole("button", { name: "" })).toBeInTheDocument();
   });
 });

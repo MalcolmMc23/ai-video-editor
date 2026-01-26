@@ -93,25 +93,41 @@ export default function AiChatPanel({ className }: AiChatPanelProps) {
           />
         ))}
       </div>
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleSubmit} className="mt-4 relative">
         <Textarea
           aria-label="Message"
           placeholder="Describe the video you want to make..."
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          className="min-h-[88px] bg-white/95 text-text-primary"
+          className="min-h-[88px] bg-white/95 text-text-primary pr-12 resize-none"
         />
-        <div className="flex items-center justify-between text-xs text-white/60">
-          <span>Shift + Enter for a new line.</span>
-          <Button
-            type="submit"
-            size="sm"
-            className="h-9 px-4 text-xs"
-            disabled={!draft.trim()}
+        <button
+          type="submit"
+          className={cn(
+            "absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
+            draft.trim() 
+              ? "bg-accent text-white hover:bg-[#1a5a42]" 
+              : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
+          )}
+          disabled={!draft.trim()}
+        >
+          <svg 
+            width="16" 
+            height="16" 
+            viewBox="0 0 16 16" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+            className="translate-x-[-1px] translate-y-[1px]"
           >
-            Send
-          </Button>
-        </div>
+            <path 
+              d="M3.33331 8.00004H12.6666M12.6666 8.00004L8.66665 4.00004M12.6666 8.00004L8.66665 12" 
+              stroke="currentColor" 
+              strokeWidth="1.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </form>
     </section>
   );

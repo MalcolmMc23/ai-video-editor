@@ -290,7 +290,7 @@ export default function DemoTimelinePanel({
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 lg:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-medium text-foreground">Sequence 01</h3>
           </div>
@@ -311,7 +311,7 @@ export default function DemoTimelinePanel({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-white p-4">
+        <div className="rounded-2xl border border-border bg-white p-3">
           <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4">
             <div className="space-y-4 pt-1">
               {tracks.map((track) => (
