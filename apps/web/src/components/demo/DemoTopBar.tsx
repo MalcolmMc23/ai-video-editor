@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import ProfileButton from "@/components/ProfileButton";
 
 const menuItems = ["File", "View", "Tools", "Packages", "Help"];
@@ -7,7 +9,14 @@ export default function DemoTopBar() {
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex h-14 items-center justify-between gap-4 px-4 text-sm lg:px-6">
         <div className="flex items-center gap-6">
-          <span className="text-sm font-semibold text-foreground">AniMate</span>
+          <Image
+            src="/ani_logo.png"
+            alt="AniMate"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
+            priority
+          />
           <nav className="flex items-center gap-2 text-xs text-muted-foreground">
             {menuItems.map((item) => (
               <button
