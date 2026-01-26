@@ -70,7 +70,7 @@ export default function DemoEditorShell() {
           className="relative hidden min-h-0 flex-col lg:flex"
           style={{ width: chatWidth }}
         >
-          <div className="flex h-full flex-col p-4 pr-0 lg:p-8 lg:pr-4">
+          <div className="flex h-full flex-col p-4 pr-0 lg:px-6 lg:pb-6 lg:pt-3 lg:pr-3">
             <AiChatPanel className="min-h-0 flex-1 rounded-3xl shadow-sm" />
           </div>
           {/* Horizontal Resize Handle */}
@@ -90,7 +90,7 @@ export default function DemoEditorShell() {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex min-h-0 flex-1 flex-col p-4 lg:p-8 lg:pl-4">
+        <div className="flex min-h-0 flex-1 flex-col p-4 lg:px-6 lg:pb-6 lg:pt-3 lg:pl-3">
             <section
             ref={containerRef}
             className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
