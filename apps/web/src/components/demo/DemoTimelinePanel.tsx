@@ -282,7 +282,7 @@ export default function DemoTimelinePanel({
         </div>
 
         <div className="flex w-32 items-center justify-end gap-2">
-            <Button size="sm" variant="secondary" onClick={handleAddTrack} className="h-7 px-2 text-xs">
+            <Button size="sm" variant="primary" onClick={handleAddTrack} className="h-7 px-2 text-xs">
                 <Plus size={14} className="mr-1" />
                 Track
             </Button>

@@ -1,10 +1,10 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useRef } from "react";
 
-import Button from "@/components/Button";
 import Textarea from "@/components/Textarea";
 import { cn } from "@/lib/utils";
+import MarkdownMessage from "./MarkdownMessage";
 
 type ChatMessage = {
   id: string;
@@ -53,7 +53,11 @@ function ChatMessage({ role, content }: ChatMessageProps) {
             : "bg-white/10 text-white"
         )}
       >
-        {content}
+        {isUser ? (
+          content
+        ) : (
+          <MarkdownMessage content={content} />
+        )}
       </div>
     </div>
   );
@@ -62,10 +66,12 @@ function ChatMessage({ role, content }: ChatMessageProps) {
 export default function AiChatPanel({ className, variant = "default" }: AiChatPanelProps) {
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>(seedMessages);
+  const [isStreaming, setIsStreaming] = useState(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!draft.trim()) return;
+    if (!draft.trim() || isStreaming) return;
 
     const userMessage: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -73,14 +79,103 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
       content: draft.trim(),
     };
 
+    const assistantMessageId = `assistant-${Date.now()}`;
     const assistantMessage: ChatMessage = {
-      id: `assistant-${Date.now()}`,
+      id: assistantMessageId,
       role: "assistant",
-      content: "this is a test",
+      content: "",
     };
 
+    // Add user message and empty assistant message
     setMessages((prev) => [...prev, userMessage, assistantMessage]);
     setDraft("");
+    setIsStreaming(true);
+
+    // Cancel any existing request
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+
+    abortControllerRef.current = new AbortController();
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage].map((msg) => ({
+            role: msg.role,
+            content: msg.content,
+          })),
+        }),
+        signal: abortControllerRef.current.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`API error: ${response.statusText}`);
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+
+      if (!reader) {
+        throw new Error("No response body");
+      }
+
+      let accumulatedContent = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n");
+
+        for (const line of lines) {
+          if (line.startsWith("data: ")) {
+            const data = line.slice(6);
+            if (data === "[DONE]") {
+              break;
+            }
+
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.content) {
+                accumulatedContent += parsed.content;
+                // Update the assistant message incrementally
+                setMessages((prev) =>
+                  prev.map((msg) =>
+                    msg.id === assistantMessageId
+                      ? { ...msg, content: accumulatedContent }
+                      : msg
+                  )
+                );
+              }
+            } catch (e) {
+              // Skip invalid JSON
+            }
+          }
+        }
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        // Request was cancelled, ignore
+        return;
+      }
+      // Update assistant message with error
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === assistantMessageId
+            ? { ...msg, content: `Error: ${error instanceof Error ? error.message : "Failed to get response"}` }
+            : msg
+        )
+      );
+    } finally {
+      setIsStreaming(false);
+      abortControllerRef.current = null;
+    }
   };
 
   return (
@@ -116,11 +211,11 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
           type="submit"
           className={cn(
             "absolute bottom-3 right-3 flex h-5 w-5 items-center justify-center rounded-full transition-colors",
-            draft.trim() 
+            draft.trim() && !isStreaming
               ? "bg-[#92928E] text-white hover:bg-[#7a7a76]" 
               : "bg-[#92928E]/50 text-white/50 cursor-not-allowed"
           )}
-          disabled={!draft.trim()}
+          disabled={!draft.trim() || isStreaming}
         >
           <svg 
             width="24" 
