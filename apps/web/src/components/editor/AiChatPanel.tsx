@@ -17,6 +17,10 @@ type ChatMessageProps = {
   content: string;
 };
 
+type AiChatPanelProps = {
+  className?: string;
+};
+
 const seedMessages: ChatMessage[] = [
   {
     id: "user-1",
@@ -54,7 +58,7 @@ function ChatMessage({ role, content }: ChatMessageProps) {
   );
 }
 
-export default function AiChatPanel() {
+export default function AiChatPanel({ className }: AiChatPanelProps) {
   const [draft, setDraft] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -63,7 +67,12 @@ export default function AiChatPanel() {
   };
 
   return (
-    <section className="flex min-h-[320px] flex-col rounded-2xl border border-border bg-chat-box p-4 text-white lg:p-5">
+    <section
+      className={cn(
+        "flex min-h-[320px] flex-col rounded-2xl border border-border bg-chat-box p-4 text-white lg:p-5",
+        className
+      )}
+    >
       <header className="mb-4">
         <h2 className="text-sm font-medium text-white">AI Director</h2>
         <p className="text-xs text-white/70">
