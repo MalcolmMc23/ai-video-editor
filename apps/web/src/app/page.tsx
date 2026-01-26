@@ -5,13 +5,14 @@ import Footer from "@/components/Footer";
 import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { isLocalhost } from '@/lib/utils';
 
 export default function Home() {
   const { isSignedIn, isLoaded } = useUser();
   const router = useRouter();
 
   useEffect(() => {
-    if (isLoaded && isSignedIn) {
+    if (isLoaded && isSignedIn && !isLocalhost()) {
       router.push('/waitlist');
     }
   }, [isLoaded, isSignedIn, router]);

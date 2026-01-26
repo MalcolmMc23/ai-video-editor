@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useClerk, useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
+import { isLocalhost } from '@/lib/utils';
 
 // Helper to parse 'rgb(r, g, b)' or 'rgba(r, g, b, a)' string to {r, g, b}
 const parseRgbColor = (colorString: string | null): { r: number; g: number; b: number } | null => {
@@ -124,9 +125,9 @@ const HeroSection = ({
         resolvedCanvasColorsRef.current.strokeStyle = { r: 255, g: 255, b: 255 }; // White for green background
     }, []);
 
-    // Redirect signed-in users to /waitlist
+    // Redirect signed-in users to /waitlist (except on localhost)
     useEffect(() => {
-        if (userLoaded && isSignedIn) {
+        if (userLoaded && isSignedIn && !isLocalhost()) {
             router.push('/waitlist');
         }
     }, [userLoaded, isSignedIn, router]);
@@ -370,9 +371,10 @@ const HeroSection = ({
 
         console.log('Opening sign in modal');
         try {
+            const redirectUrl = isLocalhost() ? "/" : "/waitlist";
             openSignIn({
-                redirectUrl: "/waitlist",
-                fallbackRedirectUrl: "/waitlist",
+                redirectUrl: redirectUrl,
+                fallbackRedirectUrl: redirectUrl,
             });
         } catch (error) {
             console.error('Error opening sign in:', error);
@@ -398,9 +400,10 @@ const HeroSection = ({
                             console.log('Get Started clicked, loaded:', loaded);
                             if (loaded) {
                                 try {
+                                    const redirectUrl = isLocalhost() ? "/" : "/waitlist";
                                     openSignIn({
-                                        redirectUrl: "/waitlist",
-                                        fallbackRedirectUrl: "/waitlist",
+                                        redirectUrl: redirectUrl,
+                                        fallbackRedirectUrl: redirectUrl,
                                     });
                                 } catch (error) {
                                     console.error('Error opening sign in:', error);

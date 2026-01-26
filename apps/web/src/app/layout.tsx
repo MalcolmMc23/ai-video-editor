@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "AniMate",
   description: "Plan, animate, and ship product videos faster.",
+  icons: {
+    icon: "/ani_logo.png",
+  },
 };
 
 export default function RootLayout({

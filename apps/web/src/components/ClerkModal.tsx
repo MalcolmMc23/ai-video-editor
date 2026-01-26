@@ -2,6 +2,7 @@
 
 import { SignIn } from "@clerk/nextjs";
 import { useEffect } from "react";
+import { isLocalhost } from "@/lib/utils";
 
 export function ClerkModal() {
   useEffect(() => {
@@ -57,7 +58,7 @@ export function ClerkModal() {
   return (
     <SignIn 
       routing="virtual" 
-      fallbackRedirectUrl="/waitlist"
+      fallbackRedirectUrl={isLocalhost() ? "/" : "/waitlist"}
       appearance={{
         elements: {
           modalContent: "z-[100]",
