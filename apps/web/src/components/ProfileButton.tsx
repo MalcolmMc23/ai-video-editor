@@ -16,7 +16,7 @@ export default function ProfileButton() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg transition-colors duration-150 ease-in-out hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        className="flex items-center gap-1.5 px-2 py-1 rounded-lg transition-colors duration-150 ease-in-out hover:bg-accent/10 dark:hover:bg-accent/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
         aria-label="Profile menu"
         aria-expanded={isOpen}
       >
@@ -24,14 +24,14 @@ export default function ProfileButton() {
           <img
             src={user.imageUrl}
             alt={user.fullName || "Profile"}
-            className="w-8 h-8 rounded-full"
+            className="w-6 h-6 rounded-full"
           />
         )}
-        <span className="text-sm font-medium text-foreground">
+        <span className="text-xs font-medium text-white">
           {user.fullName || user.emailAddresses[0]?.emailAddress || "Profile"}
         </span>
         <svg
-          className={`w-4 h-4 text-muted-foreground transition-transform ${
+          className={`w-3 h-3 text-white/70 transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
           fill="none"

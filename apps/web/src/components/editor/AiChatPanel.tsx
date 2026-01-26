@@ -61,9 +61,25 @@ function ChatMessage({ role, content }: ChatMessageProps) {
 
 export default function AiChatPanel({ className, variant = "default" }: AiChatPanelProps) {
   const [draft, setDraft] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>(seedMessages);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!draft.trim()) return;
+
+    const userMessage: ChatMessage = {
+      id: `user-${Date.now()}`,
+      role: "user",
+      content: draft.trim(),
+    };
+
+    const assistantMessage: ChatMessage = {
+      id: `assistant-${Date.now()}`,
+      role: "assistant",
+      content: "this is a test",
+    };
+
+    setMessages((prev) => [...prev, userMessage, assistantMessage]);
     setDraft("");
   };
 
@@ -76,19 +92,11 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
         className
       )}
     >
-      <header className="mb-4 space-y-2">
-        <span className="inline-flex w-fit rounded-full border border-white/20 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/70">
-          AI Chat
-        </span>
-        <div>
-          <h2 className="text-sm font-medium text-white">AI Director</h2>
-          <p className="text-xs text-white/70">
-            Describe the video you want to make
-          </p>
-        </div>
+      <header className="mb-4">
+        <h2 className="text-sm font-medium text-white">Demo Video</h2>
       </header>
       <div className="flex-1 space-y-3 overflow-y-auto pr-1">
-        {seedMessages.map((message) => (
+        {messages.map((message) => (
           <ChatMessage
             key={message.id}
             role={message.role}
