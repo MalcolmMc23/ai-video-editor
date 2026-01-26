@@ -2,9 +2,14 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 import DemoTimelinePanel from "../DemoTimelinePanel";
 
+const defaultProps = {
+  isPlaying: false,
+  onPlayToggle: vi.fn(),
+};
+
 describe("DemoTimelinePanel", () => {
   it("renders the initial tracks", () => {
-    render(<DemoTimelinePanel />);
+    render(<DemoTimelinePanel {...defaultProps} />);
 
     expect(screen.getByText("Track 1")).toBeInTheDocument();
     expect(screen.getByText("Track 2")).toBeInTheDocument();
@@ -12,15 +17,16 @@ describe("DemoTimelinePanel", () => {
   });
 
   it("adds a track when clicking Add track", () => {
-    render(<DemoTimelinePanel />);
+    render(<DemoTimelinePanel {...defaultProps} />);
 
     expect(screen.getAllByTestId("demo-track")).toHaveLength(3);
-    fireEvent.click(screen.getByRole("button", { name: "Add track" }));
+    // The button contains an icon and the text "Track"
+    fireEvent.click(screen.getByRole("button", { name: /Track/i }));
     expect(screen.getAllByTestId("demo-track")).toHaveLength(4);
   });
 
   it("updates the duration label when the input changes", () => {
-    render(<DemoTimelinePanel />);
+    render(<DemoTimelinePanel {...defaultProps} />);
 
     const durationInput = screen.getByLabelText("Track duration");
     fireEvent.change(durationInput, { target: { value: "18" } });

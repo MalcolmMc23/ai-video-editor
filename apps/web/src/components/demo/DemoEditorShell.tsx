@@ -1,21 +1,125 @@
+"use client";
+
+import { useRef, useState } from "react";
+
 import AiChatPanel from "@/components/editor/AiChatPanel";
+import { cn } from "@/lib/utils";
 
 import DemoTimelinePanel from "./DemoTimelinePanel";
 import DemoTopBar from "./DemoTopBar";
 import DemoVideoPanel from "./DemoVideoPanel";
 
 export default function DemoEditorShell() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoParams, setVideoParams] = useState({ heightPercent: 60 });
+  const [chatWidth, setChatWidth] = useState(320);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isResizingVertical = useRef(false);
+  const isResizingHorizontal = useRef(false);
+
+  const handleResizePointerDown = (e: React.PointerEvent) => {
+    e.preventDefault();
+    isResizingVertical.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleResizePointerMove = (e: React.PointerEvent) => {
+    if (!isResizingVertical.current || !containerRef.current) return;
+
+    const containerRect = containerRef.current.getBoundingClientRect();
+    const newHeight = e.clientY - containerRect.top;
+    const percentage = (newHeight / containerRect.height) * 100;
+
+    // Clamp between 20% and 80%
+    const clamped = Math.min(Math.max(percentage, 20), 80);
+    setVideoParams({ heightPercent: clamped });
+  };
+
+  const handleResizePointerUp = (e: React.PointerEvent) => {
+    isResizingVertical.current = false;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  };
+
+  const handleChatResizePointerDown = (e: React.PointerEvent) => {
+    e.preventDefault();
+    isResizingHorizontal.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleChatResizePointerMove = (e: React.PointerEvent) => {
+    if (!isResizingHorizontal.current) return;
+
+    // Clamp between 260px and 480px
+    const newWidth = Math.min(Math.max(e.clientX, 260), 480);
+    setChatWidth(newWidth);
+  };
+
+  const handleChatResizePointerUp = (e: React.PointerEvent) => {
+    isResizingHorizontal.current = false;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <DemoTopBar />
-      <div className="flex flex-1 flex-col gap-4 p-4 lg:flex-row lg:gap-6 lg:p-6">
-        <aside className="flex min-h-0 flex-col lg:w-[360px]">
-          <AiChatPanel className="min-h-0 flex-1" />
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
+      <div className="shrink-0">
+        <DemoTopBar />
+      </div>
+      <div className="flex min-h-0 flex-1 lg:flex-row">
+        {/* Chat Panel with Resizer */}
+        <aside
+          className="relative hidden min-h-0 flex-col lg:flex"
+          style={{ width: chatWidth }}
+        >
+          <div className="flex h-full flex-col p-4 pr-0 lg:p-8 lg:pr-4">
+            <AiChatPanel className="min-h-0 flex-1 rounded-3xl shadow-sm" />
+          </div>
+          {/* Horizontal Resize Handle */}
+          <div
+            className="absolute right-0 top-0 bottom-0 z-20 flex w-4 cursor-col-resize items-center justify-center hover:bg-accent/10"
+            onPointerDown={handleChatResizePointerDown}
+            onPointerMove={handleChatResizePointerMove}
+            onPointerUp={handleChatResizePointerUp}
+          >
+            <div className="h-12 w-1 rounded-full bg-border" />
+          </div>
         </aside>
-        <section className="flex min-h-0 flex-1 flex-col gap-4 lg:gap-6">
-          <DemoVideoPanel />
-          <DemoTimelinePanel />
-        </section>
+
+        {/* Mobile View Chat (fallback) */}
+        <div className="p-4 lg:hidden">
+            <AiChatPanel className="h-[400px] rounded-3xl shadow-sm" />
+        </div>
+
+        {/* Main Content Area */}
+        <div className="flex min-h-0 flex-1 flex-col p-4 lg:p-8 lg:pl-4">
+            <section
+            ref={containerRef}
+            className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
+            >
+            <div
+                style={{ height: `${videoParams.heightPercent}%` }}
+                className="min-h-0 w-full"
+            >
+                <DemoVideoPanel isPlaying={isPlaying} />
+            </div>
+
+            {/* Vertical Resize Handle */}
+            <div
+                className="z-10 flex h-3 w-full cursor-row-resize items-center justify-center border-y border-border bg-neutral-bg hover:bg-accent/10"
+                onPointerDown={handleResizePointerDown}
+                onPointerMove={handleResizePointerMove}
+                onPointerUp={handleResizePointerUp}
+            >
+                <div className="h-1 w-12 rounded-full bg-border" />
+            </div>
+
+            <div className="min-h-0 flex-1">
+                <DemoTimelinePanel
+                isPlaying={isPlaying}
+                onPlayToggle={() => setIsPlaying(!isPlaying)}
+                />
+            </div>
+            </section>
+        </div>
       </div>
     </div>
   );

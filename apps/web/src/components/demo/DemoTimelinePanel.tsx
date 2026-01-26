@@ -1,5 +1,6 @@
 "use client";
 
+import { Play, Pause, Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import Button from "@/components/Button";
@@ -35,7 +36,15 @@ const initialTracks: DemoTrack[] = [
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
-export default function DemoTimelinePanel() {
+type DemoTimelinePanelProps = {
+  isPlaying: boolean;
+  onPlayToggle: () => void;
+};
+
+export default function DemoTimelinePanel({
+  isPlaying,
+  onPlayToggle,
+}: DemoTimelinePanelProps) {
   const [tracks, setTracks] = useState<DemoTrack[]>(initialTracks);
   const [selectedTrackId, setSelectedTrackId] = useState(
     initialTracks[0]?.id ?? ""
@@ -68,11 +77,11 @@ export default function DemoTimelinePanel() {
     [selectedTrackId, tracks]
   );
 
-  const pxPerSecond = Math.max(laneWidth / timelineLength, 1);
-
   const durationLabel = selectedTrack
     ? `Duration: ${Math.round(selectedTrack.duration)}s`
     : "Duration: --";
+
+  const pxPerSecond = Math.max(laneWidth / timelineLength, 1);
 
   const handleAddTrack = () => {
     const index = nextTrackIndex.current++;
@@ -254,106 +263,128 @@ export default function DemoTimelinePanel() {
   };
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 lg:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            Timeline
-          </p>
-          <h3 className="text-sm font-medium text-foreground">Sequence 01</h3>
+    <section className="flex h-full flex-col bg-card">
+      {/* Toolbar */}
+      <div className="flex h-12 shrink-0 items-center justify-between border-b border-border bg-white px-4 lg:px-6">
+        <div className="flex w-32 items-center gap-2">
+           {/* Timecode or spacer */}
+           <span className="font-mono text-xs text-muted-foreground">00:00.00</span>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-          <span>{durationLabel}</span>
-          <label className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Duration</span>
-            <input
-              type="number"
-              min={minDuration}
-              max={timelineLength}
-              value={selectedTrack?.duration ?? minDuration}
-              onChange={(event) => handleDurationChange(event.target.value)}
-              aria-label="Track duration"
-              className="h-8 w-20 rounded-md border border-neutral-border bg-white px-2 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
-            />
-          </label>
-          <Button size="sm" variant="secondary" onClick={handleAddTrack}>
-            Add track
-          </Button>
+        
+        <div className="flex items-center gap-2">
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-neutral-bg text-foreground transition-colors"
+                onClick={onPlayToggle}
+            >
+                {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+            </button>
+        </div>
+
+        <div className="flex w-32 items-center justify-end gap-2">
+            <Button size="sm" variant="secondary" onClick={handleAddTrack} className="h-7 px-2 text-xs">
+                <Plus size={14} className="mr-1" />
+                Track
+            </Button>
         </div>
       </div>
 
-      <div className="rounded-xl border border-border bg-background p-4">
-        <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-3">
-          <div className="space-y-3">
-            {tracks.map((track) => (
-              <div
-                key={track.id}
-                className="flex h-8 items-center text-xs text-muted-foreground"
-              >
-                {track.label}
-              </div>
-            ))}
+      <div className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-medium text-foreground">Sequence 01</h3>
           </div>
-          <div className="relative space-y-3" ref={laneRef}>
-            {tracks.map((track) => {
-              const left = (track.start / timelineLength) * 100;
-              const width = (track.duration / timelineLength) * 100;
-              const isSelected = track.id === selectedTrackId;
+          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            <span>{durationLabel}</span>
+            <label className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">Clip Duration</span>
+              <input
+                type="number"
+                min={minDuration}
+                max={timelineLength}
+                value={selectedTrack?.duration ?? minDuration}
+                onChange={(event) => handleDurationChange(event.target.value)}
+                aria-label="Track duration"
+                className="h-7 w-16 rounded-md border border-neutral-border bg-white px-2 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+              />
+            </label>
+          </div>
+        </div>
 
-              return (
+        <div className="rounded-2xl border border-border bg-white p-4">
+          <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4">
+            <div className="space-y-4 pt-1">
+              {tracks.map((track) => (
                 <div
                   key={track.id}
-                  data-testid="demo-track"
-                  className="relative h-8 rounded-full border border-border bg-neutral-bg"
-                  onClick={() => setSelectedTrackId(track.id)}
+                  className="flex h-9 items-center text-xs text-muted-foreground"
                 >
+                  {track.label}
+                </div>
+              ))}
+            </div>
+            <div className="relative space-y-4 pt-1" ref={laneRef}>
+              {tracks.map((track) => {
+                const left = (track.start / timelineLength) * 100;
+                const width = (track.duration / timelineLength) * 100;
+                const isSelected = track.id === selectedTrackId;
+
+                return (
                   <div
-                    className={cn(
-                      "absolute top-0 flex h-full items-center rounded-full border text-[10px] text-text-secondary",
-                      "cursor-grab touch-none px-3",
-                      isSelected
-                        ? "border-accent bg-accent/15"
-                        : "border-border bg-white"
-                    )}
-                    style={{
-                      left: `${left}%`,
-                      width: `${Math.max(width, 4)}%`,
-                    }}
-                    onPointerDown={(event) =>
-                      handleTrackPointerDown(event, track)
-                    }
-                    onPointerMove={handleTrackPointerMove}
-                    onPointerUp={handleTrackPointerUp}
-                    onPointerCancel={handleTrackPointerUp}
+                    key={track.id}
+                    data-testid="demo-track"
+                    className="relative h-9 rounded-full border border-border bg-neutral-bg"
+                    onClick={() => setSelectedTrackId(track.id)}
                   >
-                    Clip
                     <div
                       className={cn(
-                        "absolute right-0 top-0 h-full w-2 cursor-ew-resize rounded-r-full",
-                        isSelected ? "bg-accent/30" : "bg-neutral-border/70"
+                        "absolute top-0 flex h-full items-center rounded-full border text-[10px] text-text-secondary",
+                        "cursor-grab touch-none px-3",
+                        isSelected
+                          ? "border-accent bg-accent/15"
+                          : "border-border bg-white"
                       )}
+                      style={{
+                        left: `${left}%`,
+                        width: `${Math.max(width, 4)}%`,
+                      }}
                       onPointerDown={(event) =>
-                        handleResizePointerDown(event, track)
+                        handleTrackPointerDown(event, track)
                       }
-                      onPointerMove={handleResizePointerMove}
-                      onPointerUp={handleResizePointerUp}
-                      onPointerCancel={handleResizePointerUp}
-                    />
+                      onPointerMove={handleTrackPointerMove}
+                      onPointerUp={handleTrackPointerUp}
+                      onPointerCancel={handleTrackPointerUp}
+                    >
+                      Clip
+                      <div
+                        className={cn(
+                          "absolute right-0 top-0 h-full w-2 cursor-ew-resize rounded-r-full",
+                          isSelected ? "bg-accent/30" : "bg-neutral-border/70"
+                        )}
+                        onPointerDown={(event) =>
+                          handleResizePointerDown(event, track)
+                        }
+                        onPointerMove={handleResizePointerMove}
+                        onPointerUp={handleResizePointerUp}
+                        onPointerCancel={handleResizePointerUp}
+                      />
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-            <div
-              className="absolute top-0 bottom-0 w-0.5 cursor-col-resize bg-error"
-              style={{
-                left: `calc(${(playhead / timelineLength) * 100}% - 1px)`,
-              }}
-              onPointerDown={handlePlayheadPointerDown}
-              onPointerMove={handlePlayheadPointerMove}
-              onPointerUp={handlePlayheadPointerUp}
-              onPointerCancel={handlePlayheadPointerUp}
-            >
-              <div className="absolute -top-2 -left-2 h-4 w-4 rounded-full bg-error shadow-sm" />
+                );
+              })}
+              <div
+                className="absolute top-0 bottom-0 w-0.5 cursor-col-resize bg-accent"
+                style={{
+                  left: `calc(${(playhead / timelineLength) * 100}% - 1px)`,
+                  height: "100%",
+                }}
+                onPointerDown={handlePlayheadPointerDown}
+                onPointerMove={handlePlayheadPointerMove}
+                onPointerUp={handlePlayheadPointerUp}
+                onPointerCancel={handlePlayheadPointerUp}
+              >
+                <div className="absolute -top-2 -left-2 h-4 w-4 rounded-full bg-accent shadow-sm" />
+              </div>
             </div>
           </div>
         </div>

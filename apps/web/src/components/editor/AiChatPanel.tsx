@@ -69,15 +69,20 @@ export default function AiChatPanel({ className }: AiChatPanelProps) {
   return (
     <section
       className={cn(
-        "flex min-h-[320px] flex-col rounded-2xl border border-border bg-chat-box p-4 text-white lg:p-5",
+        "flex flex-col rounded-2xl border border-border bg-chat-box p-4 text-white lg:p-5",
         className
       )}
     >
-      <header className="mb-4">
-        <h2 className="text-sm font-medium text-white">AI Director</h2>
-        <p className="text-xs text-white/70">
-          Describe the video you want to make
-        </p>
+      <header className="mb-4 space-y-2">
+        <span className="inline-flex w-fit rounded-full border border-white/20 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/70">
+          AI Chat
+        </span>
+        <div>
+          <h2 className="text-sm font-medium text-white">AI Director</h2>
+          <p className="text-xs text-white/70">
+            Describe the video you want to make
+          </p>
+        </div>
       </header>
       <div className="flex-1 space-y-3 overflow-y-auto pr-1">
         {seedMessages.map((message) => (
