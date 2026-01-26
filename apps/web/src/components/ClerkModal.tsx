@@ -58,6 +58,39 @@ export function ClerkModal() {
       clearHiddenStyles();
     };
 
+    const handleCloseSignIn = () => {
+      if (!shouldShowRef.current) {
+        return;
+      }
+
+      shouldShowRef.current = false;
+      hideModal();
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!shouldShowRef.current) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      if (!target) {
+        return;
+      }
+
+      const content = target.closest(".cl-modalContent, .cl-rootBox");
+      if (content) {
+        return;
+      }
+
+      handleCloseSignIn();
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        handleCloseSignIn();
+      }
+    };
+
     hideModal();
 
     const observer = new MutationObserver(() => {
@@ -92,10 +125,14 @@ export function ClerkModal() {
     });
 
     window.addEventListener(showEventName, handleOpenSignIn);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       observer.disconnect();
       window.removeEventListener(showEventName, handleOpenSignIn);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
