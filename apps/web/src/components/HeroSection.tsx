@@ -407,13 +407,14 @@ const HeroSection = ({
             <div className="relative text-white pb-24 overflow-hidden bg-[#1C1C1C]">
                 {/* Blurred logo background layer */}
                 <div
-                    className="absolute inset-0 bg-center bg-no-repeat opacity-80"
+                    className="absolute inset-0 bg-no-repeat opacity-80"
                     style={{
                         backgroundImage: 'url(/assets/anni_logo_green.png)',
-                        backgroundSize: 'cover',
+                        backgroundSize: '85%',
+                        backgroundPosition: 'center 40%',
                         filter: 'blur(30px) brightness(1.3) saturate(1.5)',
-                        transform: isDropped ? 'translateY(0)' : 'translateY(-100%)',
-                        transition: 'transform 1s ease-out'
+                        transform: isDropped ? 'scale(1)' : 'scale(0.5)',
+                        transition: 'transform 1.5s ease-out'
                     }}
                 />
 

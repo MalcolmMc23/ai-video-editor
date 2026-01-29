@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#1C1C1C]">
       <HeroSection
-        heading="Create video demo with plain English"
+        heading="Edit videos with plain English"
         tagline="Turn scripts and assets into videos. No video editing skills required."
         buttonText="Get Started"
         buttonHref="/sign-up"
