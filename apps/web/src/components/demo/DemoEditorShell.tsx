@@ -12,7 +12,7 @@ import DemoVideoPanel from "./DemoVideoPanel";
 export default function DemoEditorShell() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [videoParams, setVideoParams] = useState({ heightPercent: 60 });
-  const [chatWidth, setChatWidth] = useState(320);
+  const [chatWidth, setChatWidth] = useState(450);
   const containerRef = useRef<HTMLDivElement>(null);
   const isResizingVertical = useRef(false);
   const isResizingHorizontal = useRef(false);

@@ -1,6 +1,20 @@
 "use client";
 
-import { Play, Pause, Plus } from "lucide-react";
+import { 
+  Play, 
+  Pause, 
+  Plus, 
+  ChevronLeft, 
+  ChevronRight, 
+  SkipBack, 
+  SkipForward,
+  RotateCcw,
+  Volume2,
+  Grid3x3,
+  Maximize,
+  Minimize2,
+  ChevronDown
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import Button from "@/components/Button";
@@ -11,6 +25,7 @@ type DemoTrack = {
   label: string;
   start: number;
   duration: number;
+  clipName?: string;
 };
 
 type DragMode = "move" | "resize" | "playhead";
@@ -28,9 +43,9 @@ const timelineLength = 60;
 const minDuration = 4;
 
 const initialTracks: DemoTrack[] = [
-  { id: "track-1", label: "Track 1", start: 0, duration: 12 },
-  { id: "track-2", label: "Track 2", start: 8, duration: 16 },
-  { id: "track-3", label: "Track 3", start: 22, duration: 10 },
+  { id: "track-1", label: "Track 1", start: 0, duration: 12, clipName: "Clip" },
+  { id: "track-2", label: "Track 2", start: 8, duration: 16, clipName: "Clip" },
+  { id: "track-3", label: "Track 3", start: 22, duration: 10, clipName: "Clip" },
 ];
 
 const clamp = (value: number, min: number, max: number) =>
@@ -51,6 +66,13 @@ export default function DemoTimelinePanel({
   );
   const [playhead, setPlayhead] = useState(6);
   const [laneWidth, setLaneWidth] = useState(1);
+  const [isLooping, setIsLooping] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [showGrid, setShowGrid] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [editingClipId, setEditingClipId] = useState<string | null>(null);
+  const [editingClipName, setEditingClipName] = useState("");
 
   const laneRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -90,10 +112,37 @@ export default function DemoTimelinePanel({
       label: `Track ${index}`,
       start: Math.min(index * 4, timelineLength - minDuration),
       duration: 10,
+      clipName: "Clip",
     };
 
     setTracks((prev) => [...prev, newTrack]);
     setSelectedTrackId(newTrack.id);
+  };
+
+  const handleClipDoubleClick = (trackId: string, currentName: string) => {
+    setEditingClipId(trackId);
+    setEditingClipName(currentName || "Clip");
+  };
+
+  const handleClipNameChange = (trackId: string, newName: string) => {
+    setTracks((prev) =>
+      prev.map((track) =>
+        track.id === trackId ? { ...track, clipName: newName || "Clip" } : track
+      )
+    );
+    setEditingClipId(null);
+  };
+
+  const handleClipNameKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+    trackId: string
+  ) => {
+    if (event.key === "Enter") {
+      handleClipNameChange(trackId, editingClipName);
+    } else if (event.key === "Escape") {
+      setEditingClipId(null);
+      setEditingClipName("");
+    }
   };
 
   const handleDurationChange = (value: string) => {
@@ -266,12 +315,53 @@ export default function DemoTimelinePanel({
     <section className="flex h-full flex-col">
       {/* Toolbar */}
       <div className="flex h-12 shrink-0 items-center justify-between bg-[#282825] px-4 lg:px-6 text-white">
-        <div className="flex w-32 items-center gap-2">
-           {/* Timecode or spacer */}
+        <div className="flex items-center gap-2">
+           {/* Timecode */}
            <span className="font-mono text-xs text-white/70">00:00.00</span>
+           
+           {/* Fit Button */}
+           <button
+             type="button"
+             className="h-7 px-3 rounded text-xs bg-[#1C1C1C] hover:bg-white/10 text-white transition-colors"
+           >
+             Fit
+           </button>
+           
+           {/* Zoom Controls */}
+           <div className="flex items-center gap-1">
+             <button
+               type="button"
+               className="h-7 w-7 rounded bg-[#1C1C1C] hover:bg-white/10 text-white transition-colors flex items-center justify-center"
+             >
+               <ChevronDown size={14} />
+             </button>
+             <button
+               type="button"
+               className="h-7 px-2 rounded text-xs bg-[#1C1C1C] hover:bg-white/10 text-white transition-colors"
+             >
+               {zoomLevel}x
+             </button>
+           </div>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+            {/* Rewind to Start */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white/70 transition-colors"
+            >
+                <SkipBack size={16} />
+            </button>
+            
+            {/* Step Backward */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white/70 transition-colors"
+            >
+                <ChevronLeft size={16} />
+            </button>
+            
+            {/* Play/Pause */}
             <button
                 type="button"
                 className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors"
@@ -279,9 +369,81 @@ export default function DemoTimelinePanel({
             >
                 {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
             </button>
+            
+            {/* Step Forward */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white/70 transition-colors"
+            >
+                <ChevronRight size={16} />
+            </button>
+            
+            {/* Fast Forward to End */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white/70 transition-colors"
+            >
+                <SkipForward size={16} />
+            </button>
+            
+            {/* Loop Toggle */}
+            <button
+                type="button"
+                className={`flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 transition-colors ${
+                  isLooping ? "text-blue-400" : "text-white/70"
+                }`}
+                onClick={() => setIsLooping(!isLooping)}
+            >
+                <RotateCcw size={16} />
+            </button>
+            
+            {/* Volume Toggle */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors"
+                onClick={() => setIsMuted(!isMuted)}
+            >
+                <Volume2 size={16} />
+            </button>
+            
+            {/* Mark In */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white/70 transition-colors text-lg font-bold"
+            >
+                [
+            </button>
+            
+            {/* Mark Out */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors text-lg font-bold"
+            >
+                ]
+            </button>
+            
+            {/* Grid Toggle */}
+            <button
+                type="button"
+                className={`flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 transition-colors ${
+                  showGrid ? "text-white" : "text-white/70"
+                }`}
+                onClick={() => setShowGrid(!showGrid)}
+            >
+                <Grid3x3 size={16} />
+            </button>
+            
+            {/* Full Screen Toggle */}
+            <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors"
+                onClick={() => setIsFullscreen(!isFullscreen)}
+            >
+                {isFullscreen ? <Minimize2 size={16} /> : <Maximize size={16} />}
+            </button>
         </div>
 
-        <div className="flex w-32 items-center justify-end gap-2">
+        <div className="flex items-center gap-2">
             <Button size="sm" variant="primary" onClick={handleAddTrack} className="h-7 px-2 text-xs">
                 <Plus size={14} className="mr-1" />
                 Track
@@ -333,8 +495,25 @@ export default function DemoTimelinePanel({
                       onPointerMove={handleTrackPointerMove}
                       onPointerUp={handleTrackPointerUp}
                       onPointerCancel={handleTrackPointerUp}
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        handleClipDoubleClick(track.id, track.clipName || "Clip");
+                      }}
                     >
-                      Clip
+                      {editingClipId === track.id ? (
+                        <input
+                          type="text"
+                          value={editingClipName}
+                          onChange={(e) => setEditingClipName(e.target.value)}
+                          onBlur={() => handleClipNameChange(track.id, editingClipName)}
+                          onKeyDown={(e) => handleClipNameKeyDown(e, track.id)}
+                          className="bg-transparent text-white text-[10px] outline-none border-none w-full px-1"
+                          autoFocus
+                          onClick={(e) => e.stopPropagation()}
+                        />
+                      ) : (
+                        track.clipName || "Clip"
+                      )}
                       <div
                         className={cn(
                           "absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize rounded-r-full",
