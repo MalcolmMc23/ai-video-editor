@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "AniMate",
   description: "Plan, animate, and ship product videos faster.",
   icons: {
-    icon: { url: "/ani_logo.png", sizes: "512x512", type: "image/png" },
+    icon: { url: "/assets/anni_logo_green.png", sizes: "512x512", type: "image/png" },
   },
 };
 

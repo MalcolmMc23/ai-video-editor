@@ -10,7 +10,7 @@ export default function DemoTopBar() {
       <div className="mx-auto flex h-10 items-center justify-between gap-3 px-4 text-sm lg:px-6">
         <div className="flex items-center gap-4">
           <Image
-            src="/ani_logo.png"
+            src="/assets/anni_logo_white.png"
             alt="AniMate"
             width={120}
             height={32}

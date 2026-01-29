@@ -110,6 +110,7 @@ const HeroSection = ({
     const inputRef = useRef<HTMLInputElement>(null);
     const [showVideo, setShowVideo] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isDropped, setIsDropped] = useState(false);
     const { openSignIn, loaded } = useClerk();
     const { isSignedIn, isLoaded: userLoaded } = useUser();
     const router = useRouter();
@@ -130,6 +131,14 @@ const HeroSection = ({
             router.push('/app');
         }
     }, [userLoaded, isSignedIn, router]);
+
+    // Trigger drop-in animation on mount
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsDropped(true);
+        }, 100);
+        return () => clearTimeout(timer);
+    }, []);
 
     // Detect when Clerk modal is actually open and visible
     useEffect(() => {
@@ -393,9 +402,23 @@ const HeroSection = ({
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-background text-foreground">
-            {/* Green accent hero section with gradient - green area limited to top portion */}
-            <div className="bg-gradient-to-b from-[#174D38] via-[#174D38] to-transparent text-white pb-24">
+        <div className="min-h-screen flex flex-col bg-[#1C1C1C] text-white">
+            {/* Green accent hero section with blurred logo background - green area limited to top portion */}
+            <div className="relative text-white pb-24 overflow-hidden bg-[#1C1C1C]">
+                {/* Blurred logo background layer */}
+                <div
+                    className="absolute inset-0 bg-center bg-no-repeat opacity-80"
+                    style={{
+                        backgroundImage: 'url(/assets/anni_logo_green.png)',
+                        backgroundSize: 'cover',
+                        filter: 'blur(30px) brightness(1.3) saturate(1.5)',
+                        transform: isDropped ? 'translateY(0)' : 'translateY(-100%)',
+                        transition: 'transform 1s ease-out'
+                    }}
+                />
+
+                {/* Content layer */}
+                <div className="relative z-10">
             <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
                 {navItems.map((item) => {
                     const handleClick = item.onClick || (item.id === 'get-started-nav' && item.href === '/sign-up' 
@@ -559,6 +582,7 @@ const HeroSection = ({
                         </div>
                     </div>
                 </main>
+                </div>
             </div>
             {/* Spacing for rest of page - footer will be neutral */}
             <div className="h-12 sm:h-16 md:h-24"></div>
