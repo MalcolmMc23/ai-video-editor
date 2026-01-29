@@ -18,7 +18,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
             : "text-foreground focus-visible:outline-ring"
         }`}
       >
-        AniMate
+        Anni Video
       </Link>
       <div className="flex items-center gap-2">
         <SignedOut>

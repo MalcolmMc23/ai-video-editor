@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AniMate",
+  title: "Anni Video",
   description: "Plan, animate, and ship product videos faster.",
   icons: {
     icon: { url: "/assets/anni_logo_green.png", sizes: "512x512", type: "image/png" },

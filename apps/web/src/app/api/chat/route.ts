@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": request.headers.get("referer") || "",
-        "X-Title": "AniMate",
+        "X-Title": "Anni Video",
       },
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",

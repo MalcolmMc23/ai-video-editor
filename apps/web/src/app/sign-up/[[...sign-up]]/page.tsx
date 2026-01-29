@@ -15,7 +15,7 @@ export default function SignUpPage() {
                 Create your account
               </h1>
               <p className="mt-3 text-base leading-relaxed text-white/90 drop-shadow-md">
-                Start your AniMate subscription in minutes.
+                Start your Anni Video subscription in minutes.
               </p>
             </div>
           <div className="flex justify-center">

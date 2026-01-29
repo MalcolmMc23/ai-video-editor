@@ -1,4 +1,4 @@
-# AniMate
+# Anni Video
 
 SaaS MVP monorepo: Next.js web app, Express API, Clerk auth, and Railway Postgres.
 

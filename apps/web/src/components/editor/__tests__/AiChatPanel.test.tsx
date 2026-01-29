@@ -8,7 +8,7 @@ describe("AiChatPanel", () => {
 
     expect(screen.getByText("AI Director")).toBeInTheDocument();
     expect(
-      screen.getByText("Create a 30 second product launch for AniMate.")
+      screen.getByText("Create a 30 second product launch for Anni Video.")
     ).toBeInTheDocument();
     expect(
       screen.getByText("Got it. I will draft a storyboard and timeline.")

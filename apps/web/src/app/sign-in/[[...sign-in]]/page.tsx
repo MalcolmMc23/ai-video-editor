@@ -13,7 +13,7 @@ export default function SignInPage() {
               Welcome back
             </h1>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Sign in to manage your AniMate subscription.
+              Sign in to manage your Anni Video subscription.
             </p>
           </div>
           <div className="flex justify-center">

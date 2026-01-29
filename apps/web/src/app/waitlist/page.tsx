@@ -48,7 +48,7 @@ export default function WaitlistPage() {
               You're on the list!
             </h1>
             <p className="mt-3 block text-white/90 text-center text-base sm:text-lg px-4 max-w-xl drop-shadow-md">
-              We'll notify you when AniMate is ready.
+              We'll notify you when Anni Video is ready.
             </p>
           </>
         ) : (

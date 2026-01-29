@@ -521,7 +521,7 @@ const HeroSection = ({
                                 <input
                                     ref={inputRef}
                                     type="text"
-                                    placeholder="Ask AniMate to create a video demo for my..."
+                                    placeholder="Ask Anni Video to create a video demo for my..."
                                     className="flex-1 bg-transparent text-white placeholder:text-white/50 outline-none text-base sm:text-lg px-2 border-none focus:border-none focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-none focus-visible:border-none focus-visible:ring-offset-0"
                                     style={{ outline: 'none', boxShadow: 'none' }}
                                     onKeyDown={handleKeyDown}

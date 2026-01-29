@@ -11,7 +11,7 @@ export default function DemoTopBar() {
         <div className="flex items-center gap-4">
           <Image
             src="/assets/anni_logo_white.png"
-            alt="AniMate"
+            alt="Anni Video"
             width={120}
             height={32}
             className="h-8 w-auto"
