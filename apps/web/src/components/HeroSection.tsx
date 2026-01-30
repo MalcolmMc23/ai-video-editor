@@ -426,10 +426,10 @@ const HeroSection = ({
 
                 <main className="flex flex-col items-center justify-center">
                     <div className="mt-12 sm:mt-16 lg:mt-24 flex flex-col items-center">
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-center px-4 text-white drop-shadow-lg">
+                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-center px-4 text-white drop-shadow-lg tracking-tight">
                             {heading}
                         </h1>
-                        <p className="mt-3 block text-white/90 text-center text-base sm:text-lg px-4 max-w-xl drop-shadow-md">
+                        <p className="mt-5 block text-white/60 text-center text-lg sm:text-xl px-4 max-w-2xl">
                             {tagline}
                         </p>
                     </div>
