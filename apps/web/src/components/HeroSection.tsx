@@ -73,10 +73,10 @@ interface NavItem {
 }
 
 const defaultNavItems: NavItem[] = [
-    { id: 'home', label: 'Home', onClick: () => console.info('Default Home clicked') },
+    { id: 'home', label: 'Home' },
     { id: 'about', label: 'About', openModal: true },
     { id: 'pricing', label: 'Pricing', openModal: true },
-    { id: 'get-started-nav', label: 'Get Started', onClick: () => console.info('Default Nav Get Started clicked') },
+    { id: 'get-started-nav', label: 'Get Started', openModal: true },
 ];
 
 interface HeroSectionProps {
@@ -112,7 +112,7 @@ const HeroSection = ({
     const [showVideo, setShowVideo] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isDropped, setIsDropped] = useState(false);
-    const { openSignIn, loaded } = useClerk();
+    const { loaded } = useClerk();
     const { isSignedIn, isLoaded: userLoaded } = useUser();
     const router = useRouter();
 
@@ -141,63 +141,15 @@ const HeroSection = ({
         return () => clearTimeout(timer);
     }, []);
 
-    // Detect when Clerk modal is actually open and visible
+    // Listen for modal state changes from ClerkModal
     useEffect(() => {
-        let timeoutId: NodeJS.Timeout;
-        
-        const checkModal = () => {
-            // Clear any pending checks
-            if (timeoutId) {
-                clearTimeout(timeoutId);
-            }
-            
-            timeoutId = setTimeout(() => {
-                // With routing="virtual", Clerk creates elements when openSignIn() is called
-                // Look for backdrop AND content together - both must be visible
-                const backdrop = document.querySelector('.cl-modalBackdrop');
-                const content = document.querySelector('.cl-modalContent, .cl-rootBox');
-                
-                let modalIsOpen = false;
-                
-                if (backdrop && content) {
-                    const backdropStyle = window.getComputedStyle(backdrop);
-                    const contentStyle = window.getComputedStyle(content);
-                    
-                    // Both must be visible and positioned correctly
-                    const backdropVisible = 
-                        backdropStyle.display !== 'none' &&
-                        backdropStyle.visibility !== 'hidden' &&
-                        parseFloat(backdropStyle.opacity) > 0;
-                    
-                    const contentVisible = 
-                        contentStyle.display !== 'none' &&
-                        contentStyle.visibility !== 'hidden';
-                    
-                    modalIsOpen = backdropVisible && contentVisible;
-                }
-                
-                setIsModalOpen(modalIsOpen);
-            }, 100);
+        const handleModalState = (e: Event) => {
+            const customEvent = e as CustomEvent<{ isOpen: boolean }>;
+            setIsModalOpen(customEvent.detail.isOpen);
         };
 
-        // Check initially - should be false
-        checkModal();
-
-        // Use MutationObserver to watch for modal changes
-        const observer = new MutationObserver(checkModal);
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['class', 'style'],
-        });
-
-        return () => {
-            observer.disconnect();
-            if (timeoutId) {
-                clearTimeout(timeoutId);
-            }
-        };
+        window.addEventListener("clerk:modal-state", handleModalState);
+        return () => window.removeEventListener("clerk:modal-state", handleModalState);
     }, []);
 
     const drawArrow = useCallback(() => {
@@ -374,7 +326,6 @@ const HeroSection = ({
 
     const handlePromptSubmit = useCallback(() => {
         if (!loaded || !userLoaded) {
-            console.log('Clerk not loaded yet');
             return;
         }
 
@@ -383,17 +334,8 @@ const HeroSection = ({
             return;
         }
 
-        console.log('Opening sign in modal');
-        try {
-            window.dispatchEvent(new CustomEvent("clerk:open-signin"));
-            openSignIn({
-                redirectUrl: "/app",
-                fallbackRedirectUrl: "/app",
-            });
-        } catch (error) {
-            console.error('Error opening sign in:', error);
-        }
-    }, [loaded, userLoaded, isSignedIn, openSignIn, router]);
+        window.dispatchEvent(new CustomEvent("clerk:open-signin"));
+    }, [loaded, userLoaded, isSignedIn, router]);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
@@ -415,7 +357,9 @@ const HeroSection = ({
                         backgroundPosition: 'center -30%',
                         filter: 'blur(30px) brightness(1.3) saturate(1.5)',
                         transform: isDropped ? 'scale(1)' : 'scale(0.5)',
-                        transition: 'transform 1.5s ease-out'
+                        transition: 'transform 1.5s ease-out',
+                        pointerEvents: 'none',
+                        opacity: isModalOpen ? 0 : 0.8,
                     }}
                 />
 
@@ -423,7 +367,7 @@ const HeroSection = ({
                 <div className="relative z-10">
             <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
                 {navItems.map((item) => {
-                    const handleClick = item.onClick || ((item.id === 'get-started-nav' && item.href === '/sign-up') || item.openModal
+                    const handleClick = item.onClick || (item.openModal
                         ? (e: React.MouseEvent) => {
                             e.preventDefault();
                             handlePromptSubmit();
@@ -436,8 +380,8 @@ const HeroSection = ({
                         onClick: handleClick,
                     };
 
-                    // If it's the Get Started button with sign-up href or any item with openModal flag, render as button to trigger modal
-                    if ((item.id === 'get-started-nav' && item.href === '/sign-up') || item.openModal) {
+                    // Render items with openModal flag as buttons to trigger modal
+                    if (item.openModal) {
                         return (
                             <button key={key} type="button" {...commonProps}>
                                 {item.label}

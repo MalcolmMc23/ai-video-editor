@@ -17,9 +17,9 @@ export default function Home() {
   }, [isLoaded, isSignedIn, router]);
   const navItems = [
     { id: 'home', label: 'Home', href: '/' },
-    { id: 'about', label: 'About', href: '#about-section' },
-    { id: 'pricing', label: 'Pricing', href: '#pricing-section' },
-    { id: 'get-started-nav', label: 'Get Started', href: '/sign-up' },
+    { id: 'about', label: 'About', openModal: true },
+    { id: 'pricing', label: 'Pricing', openModal: true },
+    { id: 'get-started-nav', label: 'Get Started', openModal: true },
   ];
 
   return (
