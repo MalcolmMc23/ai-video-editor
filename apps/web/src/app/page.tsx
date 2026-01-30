@@ -29,7 +29,7 @@ export default function Home() {
         tagline="Turn scripts and assets into videos. No video editing skills required."
         buttonText="Get Started"
         buttonHref="/sign-up"
-        videoUrl="/SRD1EkzoRGaw7_Gm.mp4"
+        videoUrl="/0129.mp4"
         videoAutoPlay={true}
         videoLoop={true}
         navItems={navItems}

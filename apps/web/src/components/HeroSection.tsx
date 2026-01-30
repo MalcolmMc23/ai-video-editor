@@ -69,12 +69,13 @@ interface NavItem {
     onClick?: () => void;
     href?: string;
     target?: string;
+    openModal?: boolean;
 }
 
 const defaultNavItems: NavItem[] = [
     { id: 'home', label: 'Home', onClick: () => console.info('Default Home clicked') },
-    { id: 'about', label: 'About', href: '#about-section' },
-    { id: 'pricing', label: 'Pricing', onClick: () => console.info('Default Pricing clicked') },
+    { id: 'about', label: 'About', openModal: true },
+    { id: 'pricing', label: 'Pricing', openModal: true },
     { id: 'get-started-nav', label: 'Get Started', onClick: () => console.info('Default Nav Get Started clicked') },
 ];
 
@@ -411,7 +412,7 @@ const HeroSection = ({
                     style={{
                         backgroundImage: 'url(/assets/anni_logo_green.png)',
                         backgroundSize: '85%',
-                        backgroundPosition: 'center 40%',
+                        backgroundPosition: 'center -30%',
                         filter: 'blur(30px) brightness(1.3) saturate(1.5)',
                         transform: isDropped ? 'scale(1)' : 'scale(0.5)',
                         transition: 'transform 1.5s ease-out'
@@ -422,37 +423,37 @@ const HeroSection = ({
                 <div className="relative z-10">
             <nav className="w-full max-w-screen-md mx-auto flex flex-wrap justify-center sm:justify-between items-center px-4 sm:px-8 py-4 text-sm">
                 {navItems.map((item) => {
-                    const handleClick = item.onClick || (item.id === 'get-started-nav' && item.href === '/sign-up' 
+                    const handleClick = item.onClick || ((item.id === 'get-started-nav' && item.href === '/sign-up') || item.openModal
                         ? (e: React.MouseEvent) => {
                             e.preventDefault();
                             handlePromptSubmit();
                         }
                         : undefined);
-                    
+
                     const { key, ...commonProps } = {
                         key: item.id,
                         className: "py-2 px-3 sm:px-4 rounded-md text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-150 ease-in-out whitespace-nowrap",
                         onClick: handleClick,
                     };
-                    
-                    // If it's the Get Started button with sign-up href, render as button to trigger modal
-                    if (item.id === 'get-started-nav' && item.href === '/sign-up') {
+
+                    // If it's the Get Started button with sign-up href or any item with openModal flag, render as button to trigger modal
+                    if ((item.id === 'get-started-nav' && item.href === '/sign-up') || item.openModal) {
                         return (
                             <button key={key} type="button" {...commonProps}>
                                 {item.label}
                             </button>
                         );
                     }
-                    
+
                     if (item.href) {
                         // Use Next.js Link for internal routes (starting with '/')
                         // Use regular anchor for hash links or external links
                         const isInternalLink = item.href.startsWith('/') && !item.href.startsWith('//');
                         if (isInternalLink && !item.target) {
                             return (
-                                <Link 
+                                <Link
                                     key={key}
-                                    href={item.href} 
+                                    href={item.href}
                                     {...commonProps}
                                 >
                                     {item.label}
@@ -460,11 +461,11 @@ const HeroSection = ({
                             );
                         }
                         return (
-                            <a 
+                            <a
                                 key={key}
-                                href={item.href} 
-                                target={item.target} 
-                                rel={item.target === '_blank' ? 'noopener noreferrer' : undefined} 
+                                href={item.href}
+                                target={item.target}
+                                rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
                                 {...commonProps}
                             >
                                 {item.label}
@@ -479,7 +480,7 @@ const HeroSection = ({
                 })}
             </nav>
 
-                <main className="flex flex-col items-center justify-center -mt-24">
+                <main className="flex flex-col items-center justify-center">
                     <div className="mt-12 sm:mt-16 lg:mt-24 flex flex-col items-center">
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-center px-4 text-white drop-shadow-lg">
                             {heading}
@@ -490,7 +491,7 @@ const HeroSection = ({
                     </div>
 
                     {/* Prompt Text Box - Lovable style */}
-                    <div className="mt-8 w-full max-w-3xl mx-auto px-4">
+                    <div className="mt-[14vh] sm:mt-[16vh] lg:mt-[18vh] w-full max-w-3xl mx-auto px-4">
                         <div 
                             ref={targetRef as React.RefObject<HTMLDivElement>} 
                             className="relative bg-chat-box rounded-full border border-white/10 shadow-xl focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-xl focus-visible:border-white/10"
@@ -542,9 +543,9 @@ const HeroSection = ({
                         </div>
                     </div>
 
-                    <div className="mt-12 lg:mt-16 w-full max-w-screen-sm mx-auto overflow-hidden px-4 sm:px-2">
+                    <div className="mt-[25vh] sm:mt-[28vh] lg:mt-[32vh] w-full max-w-screen-xl mx-auto overflow-hidden px-4 sm:px-2">
                         <div className="bg-white/20 rounded-[2rem] p-[0.25rem] backdrop-blur-sm">
-                            <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-[1.75rem] bg-white/10 backdrop-blur-sm flex items-center justify-center overflow-hidden shadow-xl">
+                            <div className="relative h-[32rem] sm:h-[36rem] md:h-[40rem] lg:h-[48rem] rounded-[1.75rem] bg-white/10 backdrop-blur-sm flex items-center justify-center overflow-hidden shadow-xl">
                             {imageUrl && !videoAutoPlay && (
                                 <img
                                     src={imageUrl}
@@ -587,7 +588,6 @@ const HeroSection = ({
             </div>
             {/* Spacing for rest of page - footer will be neutral */}
             <div className="h-12 sm:h-16 md:h-24"></div>
-            <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-10"></canvas>
         </div>
     );
 };
