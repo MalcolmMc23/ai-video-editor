@@ -4,6 +4,7 @@ import { type FormEvent, useState, useRef } from "react";
 
 import Textarea from "@/components/Textarea";
 import { cn } from "@/lib/utils";
+import { useEditorStore, serializeTimelineForAI } from "@animate/core";
 import MarkdownMessage from "./MarkdownMessage";
 
 type ChatMessage = {
@@ -52,6 +53,8 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const composition = useEditorStore((s) => s.composition);
+  const assets = useEditorStore((s) => s.assets);
 
   const submitMessage = async () => {
     if (!draft.trim() || isStreaming) return;
@@ -92,6 +95,7 @@ export default function AiChatPanel({ className, variant = "default" }: AiChatPa
             role: msg.role,
             content: msg.content,
           })),
+          compositionContext: serializeTimelineForAI(composition, assets),
         }),
         signal: abortControllerRef.current.signal,
       });

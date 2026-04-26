@@ -11,13 +11,18 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@animate/core": "workspace:^",
     "@clerk/nextjs": "^6.36.10",
+    "@remotion/cli": "^4.0.451",
+    "@remotion/media-utils": "^4.0.451",
+    "@remotion/player": "^4.0.451",
     "lucide-react": "^0.563.0",
     "next": "16.1.4",
     "pg": "^8.17.2",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "remotion": "^4.0.451"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

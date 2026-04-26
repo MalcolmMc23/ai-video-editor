@@ -3,16 +3,16 @@
 import { useRef, useState } from "react";
 
 import AiChatPanel from "@/components/editor/AiChatPanel";
-import { cn } from "@/lib/utils";
+import MediaBin from "@/components/editor/MediaBin";
 
 import DemoTimelinePanel from "./DemoTimelinePanel";
 import DemoTopBar from "./DemoTopBar";
 import DemoVideoPanel from "./DemoVideoPanel";
 
 export default function DemoEditorShell() {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [videoParams, setVideoParams] = useState({ heightPercent: 60 });
   const [chatWidth, setChatWidth] = useState(450);
+  const [leftTab, setLeftTab] = useState<"chat" | "media">("media");
   const containerRef = useRef<HTMLDivElement>(null);
   const isResizingVertical = useRef(false);
   const isResizingHorizontal = useRef(false);
@@ -71,7 +71,28 @@ export default function DemoEditorShell() {
           style={{ width: chatWidth }}
         >
           <div className="flex h-full flex-col">
-            <AiChatPanel variant="embedded" className="min-h-0 flex-1" />
+            {/* Tab switcher */}
+            <div className="flex shrink-0 border-b border-white/10">
+              <button
+                type="button"
+                className={`flex-1 px-3 py-2 text-xs transition-colors ${leftTab === "media" ? "text-white border-b border-white" : "text-white/50 hover:text-white/70"}`}
+                onClick={() => setLeftTab("media")}
+              >
+                Media
+              </button>
+              <button
+                type="button"
+                className={`flex-1 px-3 py-2 text-xs transition-colors ${leftTab === "chat" ? "text-white border-b border-white" : "text-white/50 hover:text-white/70"}`}
+                onClick={() => setLeftTab("chat")}
+              >
+                AI Chat
+              </button>
+            </div>
+            {leftTab === "chat" ? (
+              <AiChatPanel variant="embedded" className="min-h-0 flex-1" />
+            ) : (
+              <MediaBin />
+            )}
           </div>
           {/* Horizontal Resize Handle */}
           <div
@@ -99,7 +120,7 @@ export default function DemoEditorShell() {
                 style={{ height: `${videoParams.heightPercent}%` }}
                 className="min-h-0 w-full"
             >
-                <DemoVideoPanel isPlaying={isPlaying} />
+                <DemoVideoPanel />
             </div>
 
             {/* Vertical Resize Handle */}
@@ -113,10 +134,7 @@ export default function DemoEditorShell() {
             </div>
 
             <div className="min-h-0 flex-1">
-                <DemoTimelinePanel
-                isPlaying={isPlaying}
-                onPlayToggle={() => setIsPlaying(!isPlaying)}
-                />
+                <DemoTimelinePanel />
             </div>
             </section>
         </div>

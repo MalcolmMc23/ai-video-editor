@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   try {
-    const { messages } = await request.json();
+    const { messages, compositionContext } = await request.json();
 
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
@@ -14,11 +14,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Build system prompt with composition context
+    const systemMessage = {
+      role: "system" as const,
+      content: `You are an AI video editing assistant for AniMate. You help users edit their video compositions by providing suggestions and guidance.${
+        compositionContext
+          ? `\n\nCurrent composition state:\n${compositionContext}`
+          : "\n\nNo composition loaded yet."
+      }`,
+    };
+
     // Format messages for OpenRouter API
-    const formattedMessages = messages.map((msg: { role: string; content: string }) => ({
-      role: msg.role === "assistant" ? "assistant" : "user",
-      content: msg.content,
-    }));
+    const formattedMessages = [
+      systemMessage,
+      ...messages.map((msg: { role: string; content: string }) => ({
+        role: msg.role === "assistant" ? "assistant" : "user",
+        content: msg.content,
+      })),
+    ];
 
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
